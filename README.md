@@ -25,12 +25,12 @@ independently of BMW and IMSA.
 | 2025 | Classification and pit-stop JSON | 469 | 48 |
 | **Total** | **34 races** | **1,453** | **140** |
 
-The Daytona 2022 extension (45 columns, 114 archived files) is live on the
+The Daytona 2022 extension (45 columns, 114 archived files) was previously live on the
 hosted dashboard. Subsequent maintenance, the pytest migration and file-by-file
 archival/restoration and the subsequent shared Bronze publication are validated locally
 with **408 standard tests, 97 passing subtests and 29 optional experiment tests**.
-Pushing code triggers CI; renewing the archive and running production publication
-are separate operations.
+Pushing code previously triggered CI. All GitHub workflows have since been removed;
+archive renewal and production publication are suspended pending permission clarification.
 
 The local 68-report storage qualification preserves content and provenance, but
 Vortex produced 6.33 MB against 1.73 MB for Parquet with the tested settings.
@@ -63,7 +63,7 @@ All non-empty test modules now use native pytest functions. Shared fixtures
 provide isolated DuckDB connections, temporary paths and contextual log capture.
 Input variants are parameterized; checks within a shared scenario use native
 pytest subtests. No TestCase classes remain. See the [migration guide](docs/pytest_migration.md).
-Tests are launched explicitly or by CI; running the pipeline alone does not run
+Tests are currently launched explicitly; the former CI also ran them automatically. Running the pipeline alone does not run
 the `tests/` suite. Data validation inside production modules still executes on
 every applicable pipeline run. New development follows a test-first workflow:
 define the contract, observe the intended failing test, implement, then refactor.
@@ -185,33 +185,29 @@ describes the common production paths for JSON and CSV/PDF.
 
 </details>
 
-## Dashboard
+## Dashboard (suspended)
 
-The Streamlit dashboard reads the active publication from the restricted
-MotherDuck Gold share. It does not require local race reports or Parquet files.
-Configure the dedicated dashboard token in `.streamlit/secrets.toml`, following
-the [hosting guide](docs/dashboard_hosting.md), then start the app:
+The [hosted application](https://bmw-imsa-analytics.streamlit.app/) currently
+shows only a permission-review notice. Its entry point does not call the
+sports-data renderer or load the MotherDuck snapshot.
+
+The previous dashboard supported season, event and class filters, participant
+and pit-stop comparisons, quality signals, and source provenance. Its rendering
+code remains available for future use within an authorized data scope.
+The [hosting guide](docs/dashboard_hosting.md) describes the earlier setup.
+
+Running the current app locally also displays the suspension notice:
 
 ```bash
 uv run --locked streamlit run dashboard.py
 ```
 
-Select a season, event and class to explore BMW participants,
-recorded pit-stop counts and mean durations. The quality panel lists count
-discrepancies, missing stop details and unconverted durations for that selection.
-The source panel exposes report identifiers and fingerprints.
-
-Column help explains declared counts, duration averages and coverage. Missing
-values remain visible, and selections without participants or averages receive
-an explicit message. Keep the terminal open while using the dashboard; press
-`Ctrl+C` to stop its local server. Active browser sessions check for updates every
-five minutes. Use **Refresh data** to request an immediate refresh. All charts
-and tables in an update use the same downloaded Gold snapshot.
-
 ## Reading the project
 
 | Need | Documentation |
 | --- | --- |
+| Source reuse conditions, evidence and unresolved permissions | [Source reuse inventory](docs/source_reuse_inventory.fr.md) |
+| Workflow removal and dashboard suspension status | [Permissions and publication status](docs/source_permissions_status.fr.md) |
 | Find a script, module, SQL query or call path | [Code and execution map](docs/code_map.md) |
 | Commands, output schemas, reconciliation rules and failure handling | [Detailed project reference](docs/project_reference.md) |
 | Gold inputs, publication and limitations | [Gold guide](docs/gold.fr.md) |
