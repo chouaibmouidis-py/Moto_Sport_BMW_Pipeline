@@ -1,10 +1,12 @@
 # BMW Motorsport — IMSA analytics
 
-### [Explore the live dashboard →](https://bmw-imsa-analytics.streamlit.app/)
+> **Source-use review - November 28, 2026.** Sports-data display is suspended pending permission clarification. All GitHub workflows are removed. Historical delivery results below remain documented. See [permissions inventory](docs/source_reuse_inventory.fr.md) and [current status](docs/source_permissions_status.fr.md).
 
-Compare BMW pit-stop records across **34 IMSA races, Daytona 2022 and 2023–2025**. Filter by
-season, event and class; inspect missing observations, count discrepancies and
-source provenance. **Open in your browser — no installation required.**
+
+### Public sports-data demonstration suspended
+
+The previous demonstration covered 34 IMSA races, including Daytona 2022 and
+2023–2025. Its sports-data display is suspended while reuse permissions are clarified.
 
 A personal data engineering project that transforms official IMSA WeatherTech
 race reports into traceable participant and pit-stop datasets using **Python,
@@ -80,12 +82,10 @@ Local 2022–2025 Gold participants + provenance snapshots
 MotherDuck publication → hosted Streamlit dashboard
 ```
 
-GitHub Actions restores the pinned source and metadata archive
-from MotherDuck and executes the manifest-driven Airflow DAG. Validated Gold data is
-published transactionally. The workflow is scheduled for Mondays at **23:59,
-Africa/Casablanca**, and can also be triggered manually. The remote path has
-completed successfully. The schedule is configured; a scheduled-run outcome
-should be checked in GitHub Actions rather than inferred from a manual run.
+The former publication workflow restored the pinned archive and executed the
+Airflow DAG. All GitHub workflow definitions are now removed pending permission
+clarification. Local scripts remain available and require source-specific rights
+assessment before use with sports data.
 
 Controls cover source integrity, conversion, keys, relationships and participant
 preservation. Each output is written to a temporary Parquet and checked after
@@ -219,7 +219,7 @@ and tables in an update use the same downloaded Gold snapshot.
 | Case-independent interpretation of source labels | [Case contract](docs/data_case_contract.md) |
 | Configuring source reports | [Configuration guide](config/README.fr.md) |
 | Qualified sources and remaining coverage | [Source inventory](docs/source_inventory.fr.md) and [coverage plan](docs/coverage_plan.fr.md) |
-| Automated checks and manual source smoke check | [CI guide](docs/ci.fr.md) |
+| Historical CI and source smoke check | [CI guide](docs/ci.fr.md) |
 | Local Parquet/Vortex protocol, measurements and limitations | [Storage format experiment](docs/parquet_vortex_benchmark.md) |
 | Real Bronze storage results and deployment decision evidence | [68-report qualification](docs/real_bronze_vortex_qualification.md) |
 | JSON Bronze allocation guards and unchanged real-data output | [JSON memory maintenance](docs/bronze_json_memory.md) |

@@ -1,5 +1,8 @@
 # Automated repository checks
 
+> Historical configuration. On November 28, 2026, all workflow definitions were removed from the local checkout pending source-use permission clarification. The descriptions below document the former behavior. Removal takes effect remotely after publication of the changes. Tests remain runnable locally. See [current status](source_permissions_status.fr.md).
+
+
 `Pipeline CI` starts on pushes, pull requests and manual runs.
 It installs Python 3.12 and the dependencies locked in `uv.lock`, then runs the
 tests, checks both package entry points and validates manifest identifiers.
