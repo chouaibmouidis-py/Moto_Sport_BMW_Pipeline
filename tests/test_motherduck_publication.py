@@ -6,6 +6,7 @@ from unittest.mock import Mock
 import duckdb
 import pytest
 
+import configure_motherduck_share as sharing
 from configure_motherduck_share import configure_share
 from publish_motherduck import publish_gold
 
@@ -43,7 +44,9 @@ def test_publication_failure_rolls_back_data_and_reference(tmp_path, connection)
     ).fetchall() == [("run-a",)]
 
 
-def test_share_configuration_has_no_data_publication_commands():
+def test_share_configuration_has_no_data_publication_commands(monkeypatch):
+    # SQL-only test: the real permission gate has its own temporary-Git tests.
+    monkeypatch.setattr(sharing, "require_share_authorization", Mock())
     connection = Mock()
     configure_share(connection)
     commands = [call.args[0].strip() for call in connection.execute.call_args_list]
@@ -52,7 +55,8 @@ def test_share_configuration_has_no_data_publication_commands():
     assert commands[1] == "GRANT READ ON SHARE bmw_gold TO ROLE explorer"
 
 
-def test_share_failure_is_propagated():
+def test_share_failure_is_propagated(monkeypatch):
+    monkeypatch.setattr(sharing, "require_share_authorization", Mock())
     connection = Mock()
     connection.execute.side_effect = RuntimeError("Share access denied")
     with pytest.raises(RuntimeError, match="Share access denied"):

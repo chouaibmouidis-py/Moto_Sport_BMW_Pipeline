@@ -31,6 +31,13 @@ l'état du déploiement Streamlit se vérifie séparément.
 
 ## Révocation effective de l'accès MotherDuck
 
+Un garde-fou logiciel bloque désormais `configure_motherduck_share.py` avant
+toute demande de token ou connexion, ainsi que les appels directs à sa fonction
+de configuration, tant qu'une autorisation conforme et committée est absente.
+Le fichier requis est volontairement absent. Voir le
+[contrat du garde-fou](rights_gate.fr.md). Ce contrôle ne constitue pas une
+autorisation et ne remplace pas la vérification des accords.
+
 L'inventaire administratif a identifié `bmw_gold`, partage de `bmw_analytics`
 détenu par le compte technique `bmw_pipeline`. Il était restreint avec un droit
 accordé au rôle `explorer`.

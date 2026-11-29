@@ -169,7 +169,9 @@ content, updates `current_gold_run` and rebuilds the public view in one transact
 Its rollback preserves the previous run. The saved projection is explicitly
 ordered like the candidate because ALTER TABLE and INSERT BY NAME can leave
 physical columns in a different order. `configure_motherduck_share.py` provisions
-sharing independently; it is not part of each publication.
+sharing independently; it is not part of each publication. It now refuses to
+run without committed permission evidence for its exact scope; no such file is
+provided. See the [rights gate contract](rights_gate.fr.md).
 
 `archive_sources.py --pin` renews and verifies the remote archive before updating
 its local pin. `migrate_motherduck_schema.py` inspects by default; `--apply` adds

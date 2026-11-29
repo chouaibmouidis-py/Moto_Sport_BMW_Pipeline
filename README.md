@@ -167,8 +167,10 @@ run in one transaction. It does not create shares or change access grants.
 The `explorer` grant on `bmw_gold` was revoked on November 29, 2026. The
 restricted share has no specified users or roles; a read using the dashboard
 token after a database refresh is rejected. Owner data is retained.
-`configure_motherduck_share.py` would restore this grant: do not run it while
-publication remains suspended pending permission clarification. That command
+`configure_motherduck_share.py` now refuses before token acquisition or connection
+unless committed written-permission metadata covers the exact sharing scope.
+The required authorization file is intentionally absent. See the
+[rights gate contract](docs/rights_gate.fr.md). That command
 does not publish data and was not part of the recurring Airflow publication task.
 An existing remote history schema must be migrated separately
 before publishing a Gold run with additional columns.
@@ -209,6 +211,7 @@ uv run --locked streamlit run dashboard.py
 | Need | Documentation |
 | --- | --- |
 | Source reuse conditions, evidence and unresolved permissions | [Source reuse inventory](docs/source_reuse_inventory.fr.md) |
+| Committed authorization required before share provisioning | [Rights gate](docs/rights_gate.fr.md) |
 | Workflow removal and dashboard suspension status | [Permissions and publication status](docs/source_permissions_status.fr.md) |
 | Find a script, module, SQL query or call path | [Code and execution map](docs/code_map.md) |
 | Commands, output schemas, reconciliation rules and failure handling | [Detailed project reference](docs/project_reference.md) |

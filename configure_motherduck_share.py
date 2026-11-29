@@ -3,16 +3,20 @@
 import getpass
 import logging
 import os
+from pathlib import Path
 
 import duckdb
 
 from moto_sport_bmw_pipeline.logging_config import configure_logging, log_operation
+from moto_sport_bmw_pipeline.rights_gate import require_share_authorization
 
 logger = logging.getLogger("moto_sport_bmw_pipeline.configure_motherduck_share")
+PROJECT_DIR = Path(__file__).resolve().parent
 
 
 def configure_share(connection):
     """Create the share if absent and grant the dashboard role read access."""
+    require_share_authorization(PROJECT_DIR)
     connection.execute("""
         CREATE SHARE IF NOT EXISTS bmw_gold
         FROM bmw_analytics (
@@ -27,11 +31,16 @@ def configure_share(connection):
 
 
 def main():
+    require_share_authorization(PROJECT_DIR)
     configure_logging()
     if not os.environ.get("motherduck_token"):
         os.environ["motherduck_token"] = getpass.getpass("Token MotherDuck : ").strip()
-    with log_operation(logger, "Configure MotherDuck dashboard share",
-                       stage="motherduck_sharing", source_id="-"):
+    with log_operation(
+        logger,
+        "Configure MotherDuck dashboard share",
+        stage="motherduck_sharing",
+        source_id="-",
+    ):
         with duckdb.connect("md:bmw_analytics") as connection:
             configure_share(connection)
 
