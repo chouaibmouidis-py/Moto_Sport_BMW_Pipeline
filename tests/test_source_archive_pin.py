@@ -34,7 +34,12 @@ def add_source(root, source_id, content, expected_sha256=None):
 
 
 @pytest.fixture
-def archive_project(tmp_path, local_motherduck_connection_factory, monkeypatch):
+def archive_project(
+    tmp_path,
+    local_motherduck_connection_factory,
+    monkeypatch,
+    local_cloud_operation_permissions,
+):
     """Isolate the project, local archive connection and token for each test."""
     root = tmp_path
     (root / "config").mkdir()

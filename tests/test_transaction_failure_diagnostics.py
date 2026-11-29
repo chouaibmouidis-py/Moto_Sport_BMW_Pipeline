@@ -11,6 +11,8 @@ import archive_sources
 from migrate_motherduck_schema import migrate_schema
 from publish_motherduck import publish_gold
 
+pytestmark = pytest.mark.usefixtures("local_cloud_operation_permissions")
+
 
 def test_publication_preserves_original_exception_when_rollback_fails(caplog):
     connection = MagicMock()

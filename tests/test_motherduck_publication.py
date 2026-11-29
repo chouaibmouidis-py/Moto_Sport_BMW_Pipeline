@@ -10,6 +10,8 @@ import configure_motherduck_share as sharing
 from configure_motherduck_share import configure_share
 from publish_motherduck import publish_gold
 
+pytestmark = pytest.mark.usefixtures("local_cloud_operation_permissions")
+
 
 def test_publishes_data_without_share_commands(tmp_path, connection):
     directory = tmp_path

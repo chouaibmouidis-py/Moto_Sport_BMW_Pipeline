@@ -1,10 +1,21 @@
-# Blocage de la configuration du partage
+# Blocage des opérations cloud soumises à autorisation
 
 Le script `configure_motherduck_share.py` refuse la configuration tant que le
 fichier `config/motherduck_share_authorization.json` est absent ou non conforme.
 Ce fichier est volontairement absent : aucune autorisation n'est inventée pour
 débloquer le programme. Aucun paramètre, token ou variable d'environnement ne
 désactive le contrôle.
+
+Le validateur protège trois opérations avec des preuves distinctes sous `config/` :
+
+| Opération | Fichier | Périmètre exact |
+| --- | --- | --- |
+| Partage | `motherduck_share_authorization.json` | Champs décrits ci-dessous |
+| Archive, avec ou sans `--pin` | `motherduck_archive_authorization.json` | `database=bmw_analytics`, `all_source_files=true`, `operations=[cloud_retention]` |
+| Publication Gold | `motherduck_publication_authorization.json` | `database=bmw_analytics`, `all_gold_contents=true`, `operations=[cloud_retention, derived_statistics_publication]` |
+
+Les trois fichiers sont absents. Les champs de preuve et les contrôles Git sont
+identiques. Une autorisation ne se déduit pas de celle d'une autre opération.
 
 ## Preuve requise
 
@@ -50,8 +61,13 @@ jamais rester déclarée `granted`.
 
 Ce garde-fou protège cette commande dans un checkout conforme. Il ne révoque
 pas un partage déjà accordé et n'empêche pas un administrateur MotherDuck d'agir
-hors du programme. Il ne bloque pas encore tous les autres scripts de collecte,
-conservation ou publication : leur extension constitue un périmètre distinct.
+hors du programme. Il bloque aussi `archive_sources.main()` avant lecture du
+manifeste et `store_archive_file()` avant écriture, ainsi que
+`publish_motherduck.main()` avant lecture du run et `publish_gold()` avant
+chargement du mart. Les tests SQL et rollback locaux simulent explicitement
+l'autorisation ; les tests du garde-fou utilisent le vrai validateur.
+Les autres outils de collecte et d'administration ne sont pas couverts :
+ce contrôle n'est pas un verrou global de toute activité réseau.
 
 ## Validation
 
@@ -60,5 +76,5 @@ synthétiques et des connexions simulées. Aucun droit MotherDuck réel n'est
 rétabli par les tests.
 
 ```sh
-uv run --locked --no-sync pytest tests/test_motherduck_share_rights.py tests/test_motherduck_publication.py -q
+uv run --locked --no-sync pytest tests/test_motherduck_share_rights.py tests/test_remote_operation_rights.py tests/test_motherduck_publication.py -q
 ```

@@ -8,11 +8,13 @@ import duckdb
 import logging
 
 from moto_sport_bmw_pipeline.logging_config import configure_logging, log_operation
+from moto_sport_bmw_pipeline.rights_gate import require_publication_authorization
 
 logger = logging.getLogger("moto_sport_bmw_pipeline.publish_motherduck")
 
 def publish_gold(connection, mart_path, publication_run_id):
     """Validate and commit one Gold run; sharing is configured separately."""
+    require_publication_authorization(PROJECT_DIR)
     local_gold = connection.read_parquet(str(mart_path))
 
     publication = connection.sql(
@@ -125,6 +127,7 @@ def publish_gold(connection, mart_path, publication_run_id):
 
 
 def main():
+    require_publication_authorization(PROJECT_DIR)
     configure_logging()
 
     gold_directory = PROJECT_DIR / "data" / "gold"

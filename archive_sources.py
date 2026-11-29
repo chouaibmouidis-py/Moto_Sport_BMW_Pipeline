@@ -9,6 +9,7 @@ import getpass
 import os
 import duckdb
 import argparse
+from moto_sport_bmw_pipeline.rights_gate import require_archive_authorization
 
 logger = logging.getLogger("moto_sport_bmw_pipeline.archive_sources")
 
@@ -47,6 +48,7 @@ def prepare_archive_file(project_directory, source_id, source_path, expected_sha
 
 
 def store_archive_file(connection, source_file):
+    require_archive_authorization(PROJECT_DIR)
     connection.execute(
         """
         INSERT INTO bmw_analytics.main.source_archive (
@@ -101,6 +103,7 @@ def main(argv=None):
         help="Update the local archive reference after remote verification.",
     )
     args = parser.parse_args(argv)
+    require_archive_authorization(PROJECT_DIR)
     configure_logging()
 
     manifest_path = PROJECT_DIR / "config" / "sources.json"

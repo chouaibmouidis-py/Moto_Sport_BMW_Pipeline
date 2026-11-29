@@ -1,7 +1,19 @@
 """Function-scoped test resources; no shared mutable database state."""
 
+from unittest.mock import Mock
+
 import duckdb
 import pytest
+
+
+@pytest.fixture
+def local_cloud_operation_permissions(monkeypatch):
+    """Isolate SQL/rollback tests from rights checks; never used by gate tests."""
+    import archive_sources
+    import publish_motherduck
+
+    monkeypatch.setattr(archive_sources, "require_archive_authorization", Mock())
+    monkeypatch.setattr(publish_motherduck, "require_publication_authorization", Mock())
 
 
 @pytest.fixture

@@ -9,6 +9,8 @@ import pytest
 from migrate_motherduck_schema import SPORTING_COLUMNS, migrate_schema
 from publish_motherduck import publish_gold
 
+pytestmark = pytest.mark.usefixtures("local_cloud_operation_permissions")
+
 
 def prepare(connection, directory):
     connection.execute("ATTACH ':memory:' AS bmw_analytics")

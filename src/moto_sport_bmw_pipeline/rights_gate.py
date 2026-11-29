@@ -18,8 +18,43 @@ REQUIRED_SCOPE = {
 
 def require_share_authorization(project_directory):
     """Check versioned evidence, not the legal authenticity of the permission."""
+    require_committed_authorization(
+        project_directory, AUTHORIZATION_PATH, REQUIRED_SCOPE, "Sharing"
+    )
+
+
+def require_archive_authorization(project_directory):
+    require_committed_authorization(
+        project_directory,
+        Path("config/motherduck_archive_authorization.json"),
+        {
+            "database": "bmw_analytics",
+            "all_source_files": True,
+            "operations": ["cloud_retention"],
+        },
+        "Cloud archive",
+    )
+
+
+def require_publication_authorization(project_directory):
+    require_committed_authorization(
+        project_directory,
+        Path("config/motherduck_publication_authorization.json"),
+        {
+            "database": "bmw_analytics",
+            "all_gold_contents": True,
+            "operations": ["cloud_retention", "derived_statistics_publication"],
+        },
+        "Gold publication",
+    )
+
+
+def require_committed_authorization(
+    project_directory, relative_path, required_scope, action
+):
+    """Validate exact scope and unchanged committed evidence for one operation."""
     root = Path(project_directory).resolve()
-    path = root / AUTHORIZATION_PATH
+    path = root / relative_path
     try:
         if path.resolve() != path or not path.is_file():
             raise ValueError("authorization file missing or symbolic")
@@ -37,16 +72,16 @@ def require_share_authorization(project_directory):
         if granted_on > date.today():
             raise ValueError("grant date is in the future")
         scope = document.get("scope")
-        if not isinstance(scope, dict) or scope != REQUIRED_SCOPE:
-            raise ValueError("scope does not cover the exact sharing operation")
+        if not isinstance(scope, dict) or scope != required_scope:
+            raise ValueError("scope does not cover the exact operation")
         # JSON booleans must not be replaced by integer 1 (True == 1 in Python).
-        if (
-            scope["all_database_contents"] is not True
-            or scope["automatic_updates"] is not True
+        if any(
+            isinstance(value, bool) and scope[key] is not value
+            for key, value in required_scope.items()
         ):
             raise ValueError("scope requires explicit boolean consent")
     except (OSError, ValueError, TypeError) as error:
-        raise PermissionError(f"Sharing blocked: {error}") from error
+        raise PermissionError(f"{action} blocked: {error}") from error
 
     try:
         repository = subprocess.run(
@@ -57,7 +92,7 @@ def require_share_authorization(project_directory):
         if Path(repository.stdout.decode().strip()).resolve() != root:
             raise ValueError("authorization must belong to this repository")
         committed = subprocess.run(
-            ["git", "-C", str(root), "show", f"HEAD:{AUTHORIZATION_PATH.as_posix()}"],
+            ["git", "-C", str(root), "show", f"HEAD:{relative_path.as_posix()}"],
             capture_output=True,
             check=True,
         )
@@ -73,12 +108,12 @@ def require_share_authorization(project_directory):
                 "--quiet",
                 "HEAD",
                 "--",
-                AUTHORIZATION_PATH.as_posix(),
+                relative_path.as_posix(),
             ],
             capture_output=True,
             check=True,
         )
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise PermissionError(
-            "Sharing blocked: authorization must match the committed file in this repository"
+            f"{action} blocked: authorization must match the committed file in this repository"
         ) from error

@@ -31,6 +31,9 @@ archival/restoration and the subsequent shared Bronze publication are validated 
 with **408 standard tests, 97 passing subtests and 29 optional experiment tests**.
 Pushing code previously triggered CI. All GitHub workflows have since been removed;
 archive renewal and production publication are suspended pending permission clarification.
+Cloud archival (with or without `--pin`), Gold publication and share provisioning
+require separate committed permission evidence. All required files are absent,
+so these commands refuse before credentials or remote connections.
 
 The local 68-report storage qualification preserves content and provenance, but
 Vortex produced 6.33 MB against 1.73 MB for Parquet with the tested settings.
@@ -212,6 +215,7 @@ uv run --locked streamlit run dashboard.py
 | --- | --- |
 | Source reuse conditions, evidence and unresolved permissions | [Source reuse inventory](docs/source_reuse_inventory.fr.md) |
 | Committed authorization required before share provisioning | [Rights gate](docs/rights_gate.fr.md) |
+| Decision on detailed qualification results | [Publication decision](docs/qualification_publication_decision.fr.md) |
 | Workflow removal and dashboard suspension status | [Permissions and publication status](docs/source_permissions_status.fr.md) |
 | Find a script, module, SQL query or call path | [Code and execution map](docs/code_map.md) |
 | Commands, output schemas, reconciliation rules and failure handling | [Detailed project reference](docs/project_reference.md) |

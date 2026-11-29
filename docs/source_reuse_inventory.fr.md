@@ -17,7 +17,7 @@ Les données Silver des arrêts incluent déjà les numéros d'arrêt, heures d'
 | C | [Conditions NASCAR Digital Media Network](https://www.nascar.com/ndmnetworktermsofuse?mobileFooter=0&mobileHeader=0), version effective du 8 juillet 2025, reliées depuis le pied de page IMSA | Les sections Intellectual Property Rights et Prohibited Use doivent être examinées pour chaque usage. Le téléchargement expressément permis est limité à l'usage personnel non commercial dans la clause consultée, avec réserves légales. Applicabilité au flux CloudFront et aux archives à confirmer. |
 | D | [Interface publique de télémétrie](https://d3aqeo5txo0gzi.cloudfront.net/) | Interface et code consommateur accessibles. Aucun message réel capturé ni autorisation de collecte/réutilisation établie. |
 | E | [Présentation technique AWS](https://aws.amazon.com/jp/blogs/mobile/enduring-race-pace-how-imsa-delivers-real-time-gtp-telemetry-to-the-fans/) | Présentation du dispositif GTP. Ne fournit pas à elle seule une licence sur les données. |
-| F | [Contact officiel IMSA](https://www.imsa.com/contact-us) | Point de départ pour demander le titulaire compétent et les conditions couvrant les usages prévus. Aucun message envoyé. |
+| F | [Contact officiel IMSA](https://www.imsa.com/contact-us) | Demande initiale envoyée à info@imsa.com le 28 novembre 2026 à 21 h 41 ; réponse attendue. Voir le registre des permissions pour son périmètre. |
 
 ## Réservoir candidat
 
