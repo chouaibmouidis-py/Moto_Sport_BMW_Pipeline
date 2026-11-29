@@ -1,6 +1,32 @@
 # Dashboard hosting
 
-Live application: <https://bmw-imsa-analytics.streamlit.app/>
+## Current status — 29 November 2026
+
+Sports-data display is suspended pending clarification of source-use permissions.
+The hosted address is retained for the suspension notice:
+<https://bmw-imsa-analytics.streamlit.app/>.
+
+The application has been reduced to the suspension notice. `dashboard.py` no
+longer contains the sports-data renderer, snapshot loader, DuckDB connection or
+secret access. A backup of the previous renderer is kept locally outside Git.
+At the previously inspected remote commit `904f472`, the renderer was still
+defined but was not called by `main()`. Its removal makes the public application's
+scope explicit rather than relying only on an uncalled function.
+
+All GitHub workflows have been removed from `main`. On 29 November, the
+`explorer` grant on the restricted `bmw_gold` share was removed. The share now
+has no specified users or roles. After refreshing databases, a read using the
+existing dashboard token fails with `Share does not exist 'bmw_analytics'!`.
+The share object, owner database and local data are retained. Cloud source-file
+retention predates the permission review and has no established authorization;
+it remains pending review. Previously
+downloaded copies and external caches are not removed by this revocation.
+
+The instructions below describe the previous deployment. Do not redeploy the
+sports-data renderer or restore automated collection/publication without a
+separate decision after permission review.
+
+## Historical deployment
 
 The dashboard reads `bmw_analytics.main.race_car_summary` through a read-only
 MotherDuck share attached to the dedicated `bmw_dashboard` service account.

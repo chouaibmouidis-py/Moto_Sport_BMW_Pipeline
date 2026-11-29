@@ -1,6 +1,6 @@
 # BMW Motorsport — IMSA analytics
 
-> **Source-use review - November 28, 2026.** Sports-data display is suspended pending permission clarification. All GitHub workflows are removed. Historical delivery results below remain documented. See [permissions inventory](docs/source_reuse_inventory.fr.md) and [current status](docs/source_permissions_status.fr.md).
+> **Source-use review - November 29, 2026.** Sports-data display is suspended pending permission clarification. All GitHub workflows are removed. Dashboard access through the MotherDuck share has been revoked and a read using its token is rejected. Previously collected source files remain in private cloud storage; permission for that retention has not been established. Historical delivery results below remain documented. See [permissions inventory](docs/source_reuse_inventory.fr.md) and [current status](docs/source_permissions_status.fr.md).
 
 
 ### Public sports-data demonstration suspended
@@ -164,11 +164,13 @@ No command publishes to MotherDuck unless `publish_motherduck.py` is invoked.
 Gold publication and dashboard sharing are separate operations.
 `publish_motherduck.py` writes and validates the data, then commits the active
 run in one transaction. It does not create shares or change access grants.
-Run `uv run --locked --no-sync python configure_motherduck_share.py` separately
-when setting up the `bmw_gold` share or its `explorer` read access. This command
-does not publish data and is not part of the recurring Airflow publication task.
-The existing share uses automatic updates; its configuration is not repeated
-for each Gold run. An existing remote history schema must be migrated separately
+The `explorer` grant on `bmw_gold` was revoked on November 29, 2026. The
+restricted share has no specified users or roles; a read using the dashboard
+token after a database refresh is rejected. Owner data is retained.
+`configure_motherduck_share.py` would restore this grant: do not run it while
+publication remains suspended pending permission clarification. That command
+does not publish data and was not part of the recurring Airflow publication task.
+An existing remote history schema must be migrated separately
 before publishing a Gold run with additional columns.
 
 Build Gold from the already completed processing run:
@@ -188,12 +190,12 @@ describes the common production paths for JSON and CSV/PDF.
 ## Dashboard (suspended)
 
 The [hosted application](https://bmw-imsa-analytics.streamlit.app/) currently
-shows only a permission-review notice. Its entry point does not call the
-sports-data renderer or load the MotherDuck snapshot.
+shows only a permission-review notice. `dashboard.py` contains no sports-data
+renderer, MotherDuck connection, snapshot loader or secret access.
 
 The previous dashboard supported season, event and class filters, participant
-and pit-stop comparisons, quality signals, and source provenance. Its rendering
-code remains available for future use within an authorized data scope.
+and pit-stop comparisons, quality signals, and source provenance. Its renderer
+was removed from the current public application; a local backup is retained.
 The [hosting guide](docs/dashboard_hosting.md) describes the earlier setup.
 
 Running the current app locally also displays the suspension notice:
@@ -244,10 +246,15 @@ Full behavior and evidence are documented in the
 [Gold guide](docs/gold.fr.md). A passing suite covers its defined scenarios;
 it is not a guarantee for untested source formats, volumes or failure modes.
 
-Working files stay under the ignored `data/` directory. Versioned source bytes
-are also retained in the restricted MotherDuck archive for remote reconstruction.
+Working files stay under the ignored `data/` directory. Previously collected
+source bytes are also still retained in the owner-controlled MotherDuck archive
+for reconstruction. This cloud retention predates the permission-review process;
+permission to retain these source files in cloud storage has not been established.
+Retention is pending review, not described as authorized. Automated renewal and
+publication are stopped, and the `bmw_gold` consumer grant has been revoked.
+The underlying cloud data has not been deleted; revoking access is not deletion.
 The pinned archive does not automatically discover new races or official report
-corrections. See the [reuse notes](docs/project_reference.md#remaining-work-and-historical-evidence).
+corrections. See the [permission status](docs/source_permissions_status.fr.md).
 
 ## Planned milestones
 

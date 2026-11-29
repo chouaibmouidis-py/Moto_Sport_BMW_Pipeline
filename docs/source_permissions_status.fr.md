@@ -1,29 +1,64 @@
-# Clarification des droits et retrait des workflows
+# État des permissions et de la suspension
 
-État local du 28 novembre 2026.
+Mise à jour du 29 novembre 2026. Ce document décrit les actions réalisées et les
+points encore ouverts ; il ne constitue pas une conclusion juridique.
 
-Le projet prépare une demande écrite concernant les droits de collecte, conservation, transformation et publication. Les clauses consultées et leurs incertitudes de portée figurent dans [l'inventaire des sources](source_reuse_inventory.fr.md). Aucune conclusion juridique définitive sur les usages existants n'est établie.
+## Application et automatisation
 
-## Étape actuelle
+Les trois workflows GitHub (`ci.yml`, `extract.yml`, `publish_gold.yml`) ont été
+retirés de `main`. L'historique Git a été réécrit et poussé lors de la suspension.
+Cela ne retire pas les copies déjà téléchargées, forks ou caches externes.
 
-Les trois workflows GitHub sont retirés du checkout à la demande de Chouaib, dans le cadre du nettoyage du dépôt.
+Lors de l'inspection distante au commit `904f472`, `dashboard.py` définissait
+encore `render_dashboard()`, mais `main()` ne l'appelait pas. Le correctif actuel
+retire entièrement le renderer, le chargement de snapshot, l'accès aux secrets
+et la connexion MotherDuck de cette application. Le fichier ne contient plus
+que le message de suspension. Une sauvegarde du renderer est conservée localement
+hors Git. La présence du correctif sur `main` est à vérifier après le push ;
+l'état du déploiement Streamlit se vérifie séparément.
 
-- ci.yml, tests et contrôles locaux exécutés sur GitHub.
-- extract.yml, téléchargement de contrôle manuel.
-- publish_gold.yml, construction et publication planifiées.
+## Révocation effective de l'accès MotherDuck
 
-Le retrait inclut la CI pour respecter le périmètre demandé sur les workflows. Une future réintroduction de tests synthétiques seuls pourra être décidée séparément.
+L'inventaire administratif a identifié `bmw_gold`, partage de `bmw_analytics`
+détenu par le compte technique `bmw_pipeline`. Il était restreint avec un droit
+accordé au rôle `explorer`.
 
-Une copie locale des fichiers retirés est conservée hors dépôt. Le retrait sera effectif sur la branche distante après commit et push. Une exécution déjà lancée ou un déclencheur externe demande une vérification distincte.
+Après autorisation explicite d'utiliser la session du propriétaire technique,
+le droit `explorer` a été retiré. L'interface confirme désormais un partage
+restreint sans utilisateur ni rôle bénéficiaire. L'objet partage existe encore :
+il n'a pas été supprimé. La session privilégiée a été fermée après l'opération.
 
-Le dashboard et le pointeur d'archive sont rétablis à leur état précédent après annulation des modifications préparées trop largement. Les correctifs Raw et leurs tests restent dans le travail local. Leur disponibilité technique ne constitue pas une validation des droits des données.
+Vérification réelle avec le token existant du dashboard : après
+`REFRESH DATABASES`, la lecture de
+`bmw_analytics.main.race_car_summary` échoue avec
+`CatalogException: Share does not exist 'bmw_analytics'!`.
+Le compte de consultation ne peut donc plus lire cette publication par ce partage.
+Cette vérification ne repose pas seulement sur l'interface ou sur le README.
 
-## Étapes ultérieures à cadrer
+## Archive et données cloud encore conservées
 
-L'historique Git, les artefacts GitHub, les partages distants et les données publiées nécessitent un inventaire précis avant de décider de leur nettoyage. Aucun historique n'a été réécrit et aucune donnée distante n'a été supprimée à cette étape.
+Les fichiers sources précédemment collectés sont toujours conservés dans
+l'archive MotherDuck sous le contrôle du compte propriétaire. Cette conservation
+cloud existait avant la démarche de clarification. Aucune autorisation de
+conservation cloud n'est établie dans notre dossier : le statut est en attente
+de clarification, et non « autorisé ».
 
-Un téléchargement manuel reste soumis aux conditions de la source. Les permissions de transformation, publication et redistribution doivent être examinées séparément. La demande d'autorisation est rédigée et aucun message n'a été envoyé.
+L'archive et les tables transformées distantes n'ont pas été effacées. Leur
+renouvellement automatique et leur publication sont arrêtés. La révocation du
+partage retire la consultation accordée aux consommateurs ; elle ne supprime
+ni les données du propriétaire ni les copies précédemment récupérées.
 
-## Suspension de l'affichage sportif
+Les données locales sont conservées. Ni l'arrêt d'une automatisation ni un
+téléchargement manuel ne constituent une autorisation de réutilisation.
 
-Le point d'entrée du dashboard affiche désormais un message d'attente d'autorisation et n'appelle plus render_dashboard. Cette modification locale doit être déployée pour suspendre effectivement le service hébergé. Les données MotherDuck ne sont pas effacées et les partages existants restent à vérifier séparément.
+## Demande et points ouverts
+
+Une demande écrite a été préparée sur la collecte, la conservation, la
+transformation et la publication. Ce document ne vaut ni preuve d'envoi ni
+accord des détenteurs des droits. Les éléments consultés et les incertitudes
+figurent dans [l'inventaire des sources](source_reuse_inventory.fr.md).
+
+La conservation cloud et tout usage futur restent à clarifier. Nous ne présentons
+pas le projet comme « intégralement arrêté » : l'affichage sportif, les workflows
+GitHub et les accès consommateurs sont suspendus ; des données restent conservées
+localement et chez MotherDuck. Le code de développement reste présent.
