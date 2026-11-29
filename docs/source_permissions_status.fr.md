@@ -14,8 +14,10 @@ et deux artefacts de logs. Ils ont été supprimés via l'API authentifiée ; le
 contrôles suivants retournent zéro exécution, zéro artefact et zéro cache Actions.
 Aucun fork ni release n'est listé par l'API. Une pull request fermée (#1)
 conserve une référence GitHub en lecture seule vers un ancien commit. Sa purge
-et celle des vues de commits mises en cache relèvent du support GitHub : une
-demande est préparée, pas encore envoyée. Les clones tiers ne sont pas effaçables
+et celle des vues de commits mises en cache relèvent du support GitHub : la
+demande nº 5073592 a été envoyée le 29 novembre et son statut est ouvert.
+La demande expose les faits sans alléguer une fuite de secrets ; son envoi ne
+signifie ni acceptation de la purge ni suppression effectuée. Les clones tiers ne sont pas effaçables
 depuis ce dépôt. L'absence de cache Actions ne prouve pas l'absence de vues de
 commits mises en cache.
 
