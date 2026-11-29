@@ -9,6 +9,16 @@ Les trois workflows GitHub (`ci.yml`, `extract.yml`, `publish_gold.yml`) ont ét
 retirés de `main`. L'historique Git a été réécrit et poussé lors de la suspension.
 Cela ne retire pas les copies déjà téléchargées, forks ou caches externes.
 
+Le 29 novembre, l'inventaire GitHub a recensé 26 anciennes exécutions Actions
+et deux artefacts de logs. Ils ont été supprimés via l'API authentifiée ; les
+contrôles suivants retournent zéro exécution, zéro artefact et zéro cache Actions.
+Aucun fork ni release n'est listé par l'API. Une pull request fermée (#1)
+conserve une référence GitHub en lecture seule vers un ancien commit. Sa purge
+et celle des vues de commits mises en cache relèvent du support GitHub : une
+demande est préparée, pas encore envoyée. Les clones tiers ne sont pas effaçables
+depuis ce dépôt. L'absence de cache Actions ne prouve pas l'absence de vues de
+commits mises en cache.
+
 Lors de l'inspection distante au commit `904f472`, `dashboard.py` définissait
 encore `render_dashboard()`, mais `main()` ne l'appelait pas. Le correctif actuel
 retire entièrement le renderer, le chargement de snapshot, l'accès aux secrets
