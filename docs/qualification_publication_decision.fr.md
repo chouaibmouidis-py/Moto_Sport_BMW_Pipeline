@@ -1,29 +1,28 @@
-# Décision sur les résultats de qualification publics
+# Publication decision for qualification results
 
-Décision du 29 novembre 2026 : suspendre la diffusion courante des résultats
-détaillés par course ou par source pendant la clarification des droits. C'est
-une décision de publication du projet, pas une conclusion juridique selon
-laquelle tout agrégat serait interdit.
+Decision dated 29 November 2026: suspend current publication of detailed results
+by race or source while source-use permissions are clarified. This is a project
+publication decision, not a legal conclusion that every aggregate is prohibited.
 
-## Application
+## Implementation
 
-- Les treize documents `qualification_*.md`, les trois bilans saisonniers
-  `imsa_*_season_coverage.fr.md` et `real_bronze_vortex_qualification.md` sont
-  remplacés par des notices.
-- `benchmarks/real-bronze-2026-11-27.json`, contenant des volumes par source
-  réelle, est remplacé par un statut de retrait.
-- Les dix-huit originaux sont conservés localement dans le répertoire ignoré
-  `data/private_documentation_backup/2026-11-29/`, avec un inventaire.
+- Thirteen historical `qualification_*.md` reports, three seasonal coverage
+  reports (`imsa_*_season_coverage.fr.md`) and
+  `real_bronze_vortex_qualification.md` are replaced with notices.
+- `benchmarks/real-bronze-2026-11-27.json`, containing volumes by real source,
+  is replaced with a withdrawal status.
+- The eighteen originals are retained locally in the ignored directory
+  `data/private_documentation_backup/2026-11-29/`, with an inventory.
 
-Les contrats techniques, tests synthétiques, descriptions de schéma et bilan
-global historique du projet restent publiés. Ce choix ne vaut pas autorisation
-sur les données sources ou leurs dérivés. Une éventuelle reprise des tableaux
-sportifs détaillés sera une décision explicite fondée sur les droits établis.
+Technical contracts, synthetic tests, schema descriptions and the project's
+historical overall summary remain published. This decision does not establish
+permission for source data or derived results. Any resumption of detailed sports
+tables requires an explicit decision based on established rights.
 
-## Limites du retrait
+## Limits of withdrawal
 
-Les commits antérieurs peuvent encore contenir ces résultats. Nous n'effectuons
-pas de nouvelle réécriture : la liste de commits à examiner avec GitHub reste
-figée dans le [registre des permissions](source_permissions_status.fr.md).
-Les notices ne constituent pas une purge rétroactive, et les copies tierces
-ne sont pas supprimées par cette opération.
+Earlier commits may still contain these results. No further history rewrite is
+being performed: the fixed list of commits for GitHub review is recorded in the
+[permissions register](source_permissions_status.fr.md).
+The notices do not constitute a retroactive purge, and this operation does not
+remove third-party copies.

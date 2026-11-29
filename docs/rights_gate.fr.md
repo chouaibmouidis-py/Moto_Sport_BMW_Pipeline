@@ -1,79 +1,75 @@
-# Blocage des opérations cloud soumises à autorisation
+# Blocking cloud operations until permission is documented
 
-Le script `configure_motherduck_share.py` refuse la configuration tant que le
-fichier `config/motherduck_share_authorization.json` est absent ou non conforme.
-Ce fichier est volontairement absent : aucune autorisation n'est inventée pour
-débloquer le programme. Aucun paramètre, token ou variable d'environnement ne
-désactive le contrôle.
+`configure_motherduck_share.py` refuses configuration when
+`config/motherduck_share_authorization.json` is missing or invalid.
+This file is intentionally absent: no permission is invented to unlock the
+program. No flag, token or environment variable disables the check.
 
-Le validateur protège trois opérations avec des preuves distinctes sous `config/` :
+The validator protects three operations with separate evidence under `config/`:
 
-| Opération | Fichier | Périmètre exact |
+| Operation | File | Exact scope |
 | --- | --- | --- |
-| Partage | `motherduck_share_authorization.json` | Champs décrits ci-dessous |
-| Archive, avec ou sans `--pin` | `motherduck_archive_authorization.json` | `database=bmw_analytics`, `all_source_files=true`, `operations=[cloud_retention]` |
-| Publication Gold | `motherduck_publication_authorization.json` | `database=bmw_analytics`, `all_gold_contents=true`, `operations=[cloud_retention, derived_statistics_publication]` |
+| Sharing | `motherduck_share_authorization.json` | Fields described below |
+| Archival, with or without `--pin` | `motherduck_archive_authorization.json` | `database=bmw_analytics`, `all_source_files=true`, `operations=[cloud_retention]` |
+| Gold publication | `motherduck_publication_authorization.json` | `database=bmw_analytics`, `all_gold_contents=true`, `operations=[cloud_retention, derived_statistics_publication]` |
 
-Les trois fichiers sont absents. Les champs de preuve et les contrôles Git sont
-identiques. Une autorisation ne se déduit pas de celle d'une autre opération.
+All three files are absent. Evidence fields and Git checks follow the same rules.
+Permission for one operation does not imply permission for another.
 
-## Preuve requise
+## Required evidence
 
-Le fichier doit être suivi et committé dans le dépôt du projet. Son contenu local
-et son état dans l'index doivent correspondre à `HEAD`. Un fichier simplement
-créé ou ajouté avec `git add` ne suffit pas. Les chemins symboliques sont refusés.
+The file must be tracked and committed in the project repository. Its working
+copy and index state must match `HEAD`. Creating a file or staging it with
+`git add` is insufficient. Symbolic paths are rejected.
 
-Les champs obligatoires sont :
+Required fields for sharing:
 
-| Champ | Condition |
+| Field | Requirement |
 | --- | --- |
 | `status` | `granted` |
-| `rights_holder` | Titulaire des droits, texte non vide |
-| `granted_on` | Date d'octroi ISO, non future |
-| `written_reference` | Référence écrite de l'accord, texte non vide |
+| `rights_holder` | Rights holder, nonempty text |
+| `granted_on` | ISO grant date, not in the future |
+| `written_reference` | Written agreement reference, nonempty text |
 | `scope.database` | `bmw_analytics` |
 | `scope.share` | `bmw_gold` |
 | `scope.grantee_role` | `explorer` |
-| `scope.all_database_contents` | Booléen `true` |
-| `scope.automatic_updates` | Booléen `true` |
-| `scope.operations` | Liste exacte `cloud_retention`, puis `data_sharing` |
+| `scope.all_database_contents` | Boolean `true` |
+| `scope.automatic_updates` | Boolean `true` |
+| `scope.operations` | Exact list: `cloud_retention`, then `data_sharing` |
 
-Ce périmètre est volontairement strict : la commande actuelle partage toute la
-base et autorise ses mises à jour automatiques. Un accord limité à certaines
-tables, une course ou une période ne suffit pas à autoriser cette commande. Il
-faudra alors réduire techniquement le partage et adapter son contrat avant de
-l'activer. Toutes les sources présentes doivent être couvertes par les accords
-des titulaires concernés ; ce contrôle structurel ne vérifie pas ce fait à leur place.
+This scope is deliberately strict: the current command shares the entire database
+and permits automatic updates. An agreement limited to particular tables, one race
+or a time period does not authorize this command. The technical scope of the
+share and its contract must first be narrowed in that situation. Agreements from
+the relevant rights holders must cover every included source; the structural
+check does not establish that coverage itself.
 
-Ne pas publier de document confidentiel ou de données personnelles dans ce
-fichier. Utiliser une référence écrite auditable avec les éléments publiables.
-La vérification de l'authenticité, de la portée et de la validité actuelle de
-l'accord reste une responsabilité humaine. Une date d'octroi ne prouve pas
-qu'un accord est encore valide ; une autorisation expirée ou révoquée ne doit
-jamais rester déclarée `granted`.
+Do not publish confidential agreements or personal data in this file. Use an
+auditable written reference containing only information suitable for publication.
+Checking the agreement's authenticity, scope and current validity remains a human
+responsibility. A grant date does not prove continuing validity; an expired or
+revoked agreement must never remain declared as `granted`.
 
-## Ordre des contrôles
+## Check order
 
-1. `main()` vérifie les droits avant logging, demande de token et connexion.
-2. `configure_share()` les revérifie juste avant les commandes SQL, afin de
-   protéger aussi les appels directs et un changement intervenu entre-temps.
-3. Tout refus lève `PermissionError`, sans exécuter `CREATE SHARE` ni `GRANT`.
+1. `main()` checks permission before logging setup, token acquisition or connection.
+2. `configure_share()` checks again immediately before SQL execution, protecting
+   direct calls and changes made between the two checks.
+3. Any rejection raises `PermissionError` without executing `CREATE SHARE` or `GRANT`.
 
-Ce garde-fou protège cette commande dans un checkout conforme. Il ne révoque
-pas un partage déjà accordé et n'empêche pas un administrateur MotherDuck d'agir
-hors du programme. Il bloque aussi `archive_sources.main()` avant lecture du
-manifeste et `store_archive_file()` avant écriture, ainsi que
-`publish_motherduck.main()` avant lecture du run et `publish_gold()` avant
-chargement du mart. Les tests SQL et rollback locaux simulent explicitement
-l'autorisation ; les tests du garde-fou utilisent le vrai validateur.
-Les autres outils de collecte et d'administration ne sont pas couverts :
-ce contrôle n'est pas un verrou global de toute activité réseau.
+The gate protects this command in a conforming checkout. It does not revoke an
+existing share or prevent a MotherDuck administrator from acting outside the
+program. It also blocks `archive_sources.main()` before manifest loading and
+`store_archive_file()` before writes, as well as `publish_motherduck.main()` before
+loading the run and `publish_gold()` before reading the mart. Local SQL and
+rollback tests explicitly simulate permission; gate tests use the real validator.
+Other acquisition and administration tools are outside this scope: this is not
+a global block on every network operation.
 
 ## Validation
 
-Les tests utilisent uniquement des dépôts Git temporaires, des autorisations
-synthétiques et des connexions simulées. Aucun droit MotherDuck réel n'est
-rétabli par les tests.
+Tests use temporary Git repositories, synthetic permissions and simulated or local
+connections. No real MotherDuck permission is restored by the tests.
 
 ```sh
 uv run --locked --no-sync pytest tests/test_motherduck_share_rights.py tests/test_remote_operation_rights.py tests/test_motherduck_publication.py -q

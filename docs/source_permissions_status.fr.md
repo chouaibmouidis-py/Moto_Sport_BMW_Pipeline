@@ -1,123 +1,114 @@
-# État des permissions et de la suspension
+# Permission and suspension status
 
-Mise à jour du 29 novembre 2026. Ce document décrit les actions réalisées et les
-points encore ouverts ; il ne constitue pas une conclusion juridique.
+Updated on 29 November 2026. This document records completed actions and open
+questions; it is not a legal conclusion.
 
-## Application et automatisation
+## Application and automation
 
-Les trois workflows GitHub (`ci.yml`, `extract.yml`, `publish_gold.yml`) ont été
-retirés de `main`. L'historique Git a été réécrit et poussé lors de la suspension.
-Cela ne retire pas les copies déjà téléchargées, forks ou caches externes.
+The three GitHub workflows (`ci.yml`, `extract.yml`, `publish_gold.yml`) were
+removed from `main`. Git history was rewritten and pushed during suspension.
+This does not remove previously downloaded copies, forks or external caches.
 
-Le 29 novembre, l'inventaire GitHub a recensé 26 anciennes exécutions Actions
-et deux artefacts de logs. Ils ont été supprimés via l'API authentifiée ; les
-contrôles suivants retournent zéro exécution, zéro artefact et zéro cache Actions.
-Aucun fork ni release n'est listé par l'API. Une pull request fermée (#1)
-conserve une référence GitHub en lecture seule vers un ancien commit. Sa purge
-et celle des vues de commits mises en cache relèvent du support GitHub : la
-demande nº 5073592 a été envoyée le 29 novembre. Le support l'a d'abord clôturée
-en invoquant l'absence d'une offre payante donnant accès à cette assistance.
-Un complément avec la liste figée ci-dessous et une demande d'orientation a
-été envoyé ; l'interface confirme trois commentaires et le statut rouvert.
-La demande expose les faits sans alléguer une fuite de secrets ; son envoi ne
-signifie ni acceptation de la purge ni suppression effectuée. Les clones tiers ne sont pas effaçables
-depuis ce dépôt. L'absence de cache Actions ne prouve pas l'absence de vues de
-commits mises en cache.
+On 29 November, the GitHub inventory identified 26 historical Actions runs and
+two log artifacts. They were deleted using the authenticated API; subsequent
+checks returned zero runs, zero artifacts and zero Actions caches. The API listed
+no forks or releases. One closed pull request (#1) retains a read-only GitHub
+reference to an old commit. Purging that reference and cached commit views
+requires GitHub Support. Request #5073592 was submitted on 29 November. Support
+initially closed it because the account did not have a paid plan covering that
+assistance. A follow-up containing the fixed list below and a request for routing
+guidance was submitted; the interface confirmed three comments and reopened status.
+The request describes the facts without alleging a secret leak. Submission does
+not establish purge eligibility or completion. Third-party clones cannot be erased
+from this repository. Zero Actions caches does not establish zero cached commit views.
 
-Lors de l'inspection distante au commit `904f472`, `dashboard.py` définissait
-encore `render_dashboard()`, mais `main()` ne l'appelait pas. Le correctif actuel
-retire entièrement le renderer, le chargement de snapshot, l'accès aux secrets
-et la connexion MotherDuck de cette application. Le fichier ne contient plus
-que le message de suspension. Une sauvegarde du renderer est conservée localement
-hors Git. Vérification du 29 novembre : le push de `2dda73c`, puis celui de
-l'historique nettoyé `0e7bfa2`, ont été confirmés par Git ; `git ls-remote`
-a confirmé la tête distante nettoyée. L'application hébergée a été ouverte dans
-un navigateur et son arbre d'accessibilité présentait uniquement le titre et la
-notice de suspension, sans tableau sportif.
+At the remote inspection of commit `904f472`, `dashboard.py` still defined
+`render_dashboard()`, but `main()` did not call it. The subsequent fix entirely
+removed the renderer, snapshot loader, secret access and MotherDuck connection
+from the application. The file contains only the suspension notice. A renderer
+backup is retained locally outside Git. Verification on 29 November: Git confirmed
+the push of `2dda73c`, then the cleaned history at `0e7bfa2`; `git ls-remote`
+confirmed the cleaned remote head. The hosted application was opened in a browser,
+and its accessibility tree showed only the title and suspension notice, without
+sports tables.
 
-## Révocation effective de l'accès MotherDuck
+## Effective MotherDuck access revocation
 
-Un garde-fou logiciel bloque désormais `configure_motherduck_share.py` avant
-toute demande de token ou connexion, ainsi que les appels directs à sa fonction
-de configuration, tant qu'une autorisation conforme et committée est absente.
-Le fichier requis est volontairement absent. Voir le
-[contrat du garde-fou](rights_gate.fr.md). Ce contrôle ne constitue pas une
-autorisation et ne remplace pas la vérification des accords.
+A software gate blocks `configure_motherduck_share.py` before token acquisition or
+connection, and also protects direct calls to its configuration function, unless
+valid committed permission evidence exists. The required file is intentionally
+absent. See the [rights gate contract](rights_gate.fr.md). This check is not
+permission and does not replace review of the agreements.
 
-Ce même contrôle est étendu à `archive_sources.py`, avec ou sans `--pin`, et à
-`publish_motherduck.py`, y compris leurs fonctions d'écriture directes. Chaque
-opération requiert sa propre preuve committée. Les fichiers sont absents.
+The same check protects `archive_sources.py`, with or without `--pin`, and
+`publish_motherduck.py`, including direct calls to their write functions. Each
+operation requires its own committed evidence. All required files are absent.
 
-L'inventaire administratif a identifié `bmw_gold`, partage de `bmw_analytics`
-détenu par le compte technique `bmw_pipeline`. Il était restreint avec un droit
-accordé au rôle `explorer`.
+The administrative inventory identified `bmw_gold`, a share of `bmw_analytics`
+owned by the `bmw_pipeline` service account. It was restricted, with a grant to
+the `explorer` role.
 
-Après autorisation explicite d'utiliser la session du propriétaire technique,
-le droit `explorer` a été retiré. L'interface confirme désormais un partage
-restreint sans utilisateur ni rôle bénéficiaire. L'objet partage existe encore :
-il n'a pas été supprimé. La session privilégiée a été fermée après l'opération.
+After explicit authorization to use the owner's service-account session, the
+`explorer` grant was removed. The interface confirmed a restricted share with no
+specified users or roles. The share object still exists; it was not deleted.
+The privileged session was closed after the operation.
 
-Vérification réelle avec le token existant du dashboard : après
-`REFRESH DATABASES`, la lecture de
-`bmw_analytics.main.race_car_summary` échoue avec
+Verification using the existing dashboard token: after `REFRESH DATABASES`, a read
+of `bmw_analytics.main.race_car_summary` failed with
 `CatalogException: Share does not exist 'bmw_analytics'!`.
-Le compte de consultation ne peut donc plus lire cette publication par ce partage.
-Cette vérification ne repose pas seulement sur l'interface ou sur le README.
+The consumer account therefore could no longer read that publication through the
+share. This verification relied on an actual access attempt, not only the UI or README.
 
-## Archive et données cloud encore conservées
+## Archive and cloud data still retained
 
-Les fichiers sources précédemment collectés sont toujours conservés dans
-l'archive MotherDuck sous le contrôle du compte propriétaire. Cette conservation
-cloud existait avant la démarche de clarification. Aucune autorisation de
-conservation cloud n'est établie dans notre dossier : le statut est en attente
-de clarification, et non « autorisé ».
+Previously collected source files are still retained in the MotherDuck archive
+under the owner's control. Cloud retention predates the permission review.
+No permission for cloud retention is established in our records: its status is
+pending clarification, not authorized.
 
-L'archive et les tables transformées distantes n'ont pas été effacées. Leur
-renouvellement automatique et leur publication sont arrêtés. La révocation du
-partage retire la consultation accordée aux consommateurs ; elle ne supprime
-ni les données du propriétaire ni les copies précédemment récupérées.
+The archive and transformed cloud tables have not been deleted. Automated renewal
+and publication are stopped. Revoking the share removes consumer access; it does
+not remove the owner's data or previously retrieved copies.
 
-Les données locales sont conservées. Ni l'arrêt d'une automatisation ni un
-téléchargement manuel ne constituent une autorisation de réutilisation.
+Local data is retained. Neither stopping automation nor downloading manually
+establishes permission for reuse.
 
-## Demande et points ouverts
+## Permission request and open questions
 
-La demande initiale a été envoyée le **28 novembre 2026 à 21 h 41**, à
-**info@imsa.com**, objet commençant par « Permission request for IMSA timing data
-use in an independent… ». Les captures de la boîte d'envoi fournies pendant la
-revue établissent cet envoi. Statut : **en attente de réponse**.
+The initial request was sent on **28 November 2026 at 21:41** to
+**info@imsa.com**, with a subject beginning "Permission request for IMSA timing data
+use in an independent...". Screenshots of the sent message supplied during review
+establish this submission. Status: **awaiting a response**.
 
-Son périmètre comprend les rapports historiques et futurs, la collecte planifiée
-et limitée en débit, la conservation privée locale ou cloud, les transformations
-et statistiques dérivées, les graphiques et observations attribués sur un
-dashboard gratuit, la télémétrie publique sous conditions et la redistribution
-uniquement si séparément autorisée. L'envoi ne constitue pas un accord.
+Its scope includes historical and future reports, scheduled rate-limited
+collection, private local or cloud storage, transformations and derived statistics,
+attributed charts and observations on a free dashboard, public telemetry subject
+to conditions, and redistribution only if separately authorized. Sending the
+request does not constitute permission.
 
-Un projet de suivi restreint aux rapports historiques, stockage privé,
-statistiques dérivées et graphiques gratuits a été rédigé ensuite. Son envoi
-n'est pas établi dans les pièces disponibles ; il ne remplace pas le périmètre
-de la demande initiale dans ce registre. Les éléments consultés et les incertitudes
-figurent dans [l'inventaire des sources](source_reuse_inventory.fr.md).
+A subsequent follow-up was drafted with a narrower scope: historical reports,
+private storage, derived statistics and free charts. Its submission is not
+established by the available evidence; it does not replace the initial request's
+scope in this register. Consulted evidence and uncertainties are recorded in the
+[source reuse inventory](source_reuse_inventory.fr.md).
 
-La conservation cloud et tout usage futur restent à clarifier. Nous ne présentons
-pas le projet comme « intégralement arrêté » : l'affichage sportif, les workflows
-GitHub et les accès consommateurs sont suspendus ; des données restent conservées
-localement et chez MotherDuck. Le code de développement reste présent.
+Cloud retention and future use remain to be clarified. The project is not described
+as fully stopped: sports-data display, GitHub workflows and consumer access are
+suspended; data remains locally and in MotherDuck. Development code remains present.
 
-## Historique Git : périmètre figé transmis au support
+## Git history: fixed scope sent to Support
 
-Aucun nouveau force-push n'est prévu. Les modifications suivantes passent par
-des commits normaux. Liste figée à examiner avec GitHub : `f19c775`, `2dda73c`,
-`904f472`, `813b919`, `4560a07`, `ae974d34`, ainsi que `refs/pull/1` (notamment
-`refs/pull/1/head`). Le ticket nº 5073592 porte sur les références résiduelles et
-les vues mises en cache ; aucune suppression de ces références n'est déclarée
-tant que le support ne l'a pas effectuée.
+No further force-push is planned. Subsequent changes use ordinary commits.
+Fixed list for GitHub review: `f19c775`, `2dda73c`, `904f472`, `813b919`,
+`4560a07`, `ae974d34`, and `refs/pull/1` (including `refs/pull/1/head`).
+Ticket #5073592 covers residual references and cached views; no removal of those
+references is claimed until Support performs it.
 
-## Documents de qualification
+## Qualification documents
 
-Les rapports détaillés de qualification et de couverture saisonnière sont retirés
-du contenu courant public et remplacés par des notices. Le rapport de benchmark
-réel par source est également retiré. Les originaux sont conservés localement
-dans le répertoire ignoré `data/private_documentation_backup/2026-11-29/`.
-La décision et ses limites sont dans
-[le registre dédié](qualification_publication_decision.fr.md).
+Detailed qualification and seasonal coverage reports have been withdrawn from
+the current public content and replaced with notices. The real-data benchmark
+report with per-source details has also been withdrawn. Originals are retained
+locally in the ignored directory `data/private_documentation_backup/2026-11-29/`.
+The decision and its limits are recorded in the
+[publication decision](qualification_publication_decision.fr.md).
