@@ -77,8 +77,8 @@ establishes permission for reuse.
 
 The initial request was sent on **28 November 2026 at 21:41** to
 **info@imsa.com**, with a subject beginning "Permission request for IMSA timing data
-use in an independent...". Screenshots of the sent message supplied during review
-establish this submission. Status: **awaiting a response**.
+use in an independent...". Status recorded on 29 November 2026:
+**awaiting a response**.
 
 Its scope includes historical and future reports, scheduled rate-limited
 collection, private local or cloud storage, transformations and derived statistics,
