@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pytest
 
-from build_classification_bronze import (
+from scripts.pipeline.build_classification_bronze import (
     build_classification_csv,
     build_classification_document,
     read_classification_csv,

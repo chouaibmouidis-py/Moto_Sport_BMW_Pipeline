@@ -6,8 +6,8 @@ from unittest.mock import Mock
 
 import pytest
 
-import archive_sources
-import publish_motherduck
+from scripts.cloud import archive_sources
+from scripts.cloud import publish_motherduck
 from moto_sport_bmw_pipeline.rights_gate import (
     require_archive_authorization,
     require_publication_authorization,

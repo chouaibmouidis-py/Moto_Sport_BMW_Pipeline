@@ -10,7 +10,7 @@ from unittest.mock import patch
 import duckdb
 import pytest
 
-from inspect_pdf_pair import main
+from scripts.diagnostics.inspect_pdf_pair import main
 from moto_sport_bmw_pipeline.pair_diagnostics import (
     build_pdf_car_summary,
     compute_source_hash,
@@ -189,7 +189,7 @@ def test_main_rejects_unknown_car_before_building_summary(tmp_path):
         patch(
             "sys.argv",
             [
-                "inspect_pdf_pair.py",
+                "scripts/diagnostics/inspect_pdf_pair.py",
                 str(pdf_path),
                 str(csv_path),
                 "--championship",
@@ -234,7 +234,7 @@ def test_missing_input_prevents_pdf_extraction(missing_input, tmp_path):
         patch(
             "sys.argv",
             [
-                "inspect_pdf_pair.py",
+                "scripts/diagnostics/inspect_pdf_pair.py",
                 str(pdf_path),
                 str(csv_path),
                 "--championship",

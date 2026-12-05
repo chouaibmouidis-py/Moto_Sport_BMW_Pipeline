@@ -1,6 +1,6 @@
 """Verify pit-stop counting for a requested manufacturer."""
 
-from race_metrics import count_manufacturer_pit_stops
+from scripts.legacy.race_metrics import count_manufacturer_pit_stops
 
 
 def test_counts_only_requested_manufacturer():

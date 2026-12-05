@@ -26,7 +26,7 @@ def validate_entry_links(connection, project_directory: Path):
     matched_stops_query_path = (
         project_directory
         / "sql"
-        / "13_check_matched_pit_stops.sql"
+        / "quality/check_matched_pit_stops.sql"
     )
 
     matched_stop_count = connection.sql(
@@ -46,7 +46,7 @@ def validate_entry_links(connection, project_directory: Path):
 
 def build_session_quality(connection, project_directory: Path):
     query_path = (
-        project_directory / "sql" / "18_session_quality_summary.sql"
+        project_directory / "sql" / "quality/session_quality_summary.sql"
     )
 
     session_quality = connection.sql(
@@ -58,7 +58,7 @@ def build_session_quality(connection, project_directory: Path):
 
 def build_total_duration_quality(connection, project_directory: Path):
     query_path = (
-        project_directory / "sql" / "23_total_pit_duration_quality.sql"
+        project_directory / "sql" / "quality/total_pit_duration_quality.sql"
     )
 
     total_duration_quality = connection.sql(
@@ -72,7 +72,7 @@ def build_source_pairs(connection, project_directory: Path):
     source_pairs_path = (
         project_directory
         / "sql"
-        / "29_classification_pit_stop_sources.sql"
+        / "quality/classification_pit_stop_sources.sql"
     )
 
     source_pairs = connection.sql(

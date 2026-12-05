@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from analyze_bronze import validate_race_car_summary
+from scripts.diagnostics.analyze_bronze import validate_race_car_summary
 
 
 def test_keeps_participant_without_stop_summary(connection):
@@ -65,7 +65,7 @@ def test_keeps_participant_without_stop_summary(connection):
     """)
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "31_race_car_summary.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "marts/race_car_summary.sql"
     )
 
     rows = (
@@ -239,7 +239,7 @@ def test_keeps_same_car_separate_between_races(connection):
     """)
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "31_race_car_summary.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "marts/race_car_summary.sql"
     )
 
     rows = (

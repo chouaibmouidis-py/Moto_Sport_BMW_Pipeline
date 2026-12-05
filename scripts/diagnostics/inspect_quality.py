@@ -1,19 +1,21 @@
 """Read anomaly reports from one pinned active run; never activate or rewrite data."""
 
+from moto_sport_bmw_pipeline.paths import PROJECT_DIR
+
 from pathlib import Path
 import logging
 
 import duckdb
 
 from moto_sport_bmw_pipeline.logging_config import configure_logging
-from run_publication import get_current_run
+from scripts.legacy.run_publication import get_current_run
 
 logger = logging.getLogger("moto_sport_bmw_pipeline.inspect_quality")
 
 
 def main():
     configure_logging()
-    data_directory = Path(__file__).resolve().parent / "data"
+    data_directory = PROJECT_DIR / "data"
     run_directory = get_current_run(data_directory)
 
     logger.info('%s %s', "Reading run:", run_directory.name)

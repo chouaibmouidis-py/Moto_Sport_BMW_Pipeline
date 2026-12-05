@@ -21,7 +21,7 @@ def test_rejects_seconds_out_of_range(connection):
     }
     connexion = connection
     parser_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "21_create_duration_parser.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "common/create_duration_parser.sql"
     )
     connexion.execute(parser_path.read_text(encoding="utf-8"))
 
@@ -40,7 +40,7 @@ def test_rejects_seconds_out_of_range(connection):
         ],
     )
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "07_silver_pit_stops.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "silver/pit_stops.sql"
     )
 
     query = query_path.read_text(encoding="utf-8")
@@ -92,7 +92,7 @@ def test_converts_minutes_and_seconds(connection):
     }
     connexion = connection
     parser_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "21_create_duration_parser.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "common/create_duration_parser.sql"
     )
     connexion.execute(parser_path.read_text(encoding="utf-8"))
 
@@ -111,7 +111,7 @@ def test_converts_minutes_and_seconds(connection):
         ],
     )
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "07_silver_pit_stops.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "silver/pit_stops.sql"
     )
 
     query = query_path.read_text(encoding="utf-8")
@@ -198,7 +198,7 @@ def test_duration_cases(pit_time, expected, connection):
     }
     connexion = connection
     parser_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "21_create_duration_parser.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "common/create_duration_parser.sql"
     )
     connexion.execute(parser_path.read_text(encoding="utf-8"))
 
@@ -218,7 +218,7 @@ def test_duration_cases(pit_time, expected, connection):
     )
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "07_silver_pit_stops.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "silver/pit_stops.sql"
     )
 
     query = query_path.read_text(encoding="utf-8")
@@ -258,7 +258,7 @@ def test_calculates_clock_duration_across_midnight(
     in_time, out_time, expected_seconds, connection
 ):
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "07_silver_pit_stops.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "silver/pit_stops.sql"
     )
     query = query_path.read_text(encoding="utf-8")
 
@@ -277,7 +277,7 @@ def test_calculates_clock_duration_across_midnight(
 
     connexion = connection
     parser_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "21_create_duration_parser.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "common/create_duration_parser.sql"
     )
 
     connexion.execute(parser_path.read_text(encoding="utf-8"))

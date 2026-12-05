@@ -23,7 +23,7 @@ def test_different_versions_do_not_match(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "13_check_matched_pit_stops.sql"
+        / "quality/check_matched_pit_stops.sql"
     )
 
     matched_count = connection.sql(query_path.read_text(encoding="utf-8")).fetchone()[0]
@@ -51,7 +51,7 @@ def test_same_version_matches(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "13_check_matched_pit_stops.sql"
+        / "quality/check_matched_pit_stops.sql"
     )
 
     matched_count = connection.sql(query_path.read_text(encoding="utf-8")).fetchone()[0]

@@ -196,11 +196,11 @@ def test_package_command_exposes_pipeline_help():
 
 def test_import_does_not_read_data_or_start_a_download(subtests):
     root = Path(__file__).resolve().parent.parent
-    with patch("duckdb.connect") as connect, patch("download.download") as download:
+    with patch("duckdb.connect") as connect, patch("scripts.pipeline.download.download") as download:
         for filename in (
-            "inspect_manifest.py",
-            "inspect_marts.py",
-            "inspect_quality.py",
+            "scripts/diagnostics/inspect_manifest.py",
+            "scripts/diagnostics/inspect_marts.py",
+            "scripts/diagnostics/inspect_quality.py",
         ):
             with subtests.test(filename=filename):
                 runpy.run_path(str(root / filename), run_name="inspection_import_check")

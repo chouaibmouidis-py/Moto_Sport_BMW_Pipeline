@@ -21,7 +21,7 @@ def test_rounds_calculated_total_to_milliseconds(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "24_compare_total_pit_durations.sql"
+        / "quality/compare_total_pit_durations.sql"
     )
     result = connection.sql(query_path.read_text(encoding="utf-8"))
     assert result.project("calculated_total_seconds, comparison_status").fetchall() == [
@@ -52,7 +52,7 @@ def test_combines_entries_and_uses_last_pit_number(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "24_compare_total_pit_durations.sql"
+        / "quality/compare_total_pit_durations.sql"
     )
 
     rows = connection.sql(query_path.read_text(encoding="utf-8")).fetchall()
@@ -84,7 +84,7 @@ def test_identifies_partial_sum_when_duration_is_null(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "24_compare_total_pit_durations.sql"
+        / "quality/compare_total_pit_durations.sql"
     )
 
     rows = connection.sql(query_path.read_text(encoding="utf-8")).fetchall()
@@ -116,7 +116,7 @@ def test_detects_mismatch_with_complete_durations(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "24_compare_total_pit_durations.sql"
+        / "quality/compare_total_pit_durations.sql"
     )
 
     rows = connection.sql(query_path.read_text(encoding="utf-8")).fetchall()

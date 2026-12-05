@@ -34,14 +34,14 @@ sports tables.
 
 ## Effective MotherDuck access revocation
 
-A software gate blocks `configure_motherduck_share.py` before token acquisition or
+A software gate blocks `scripts/cloud/configure_motherduck_share.py` before token acquisition or
 connection, and also protects direct calls to its configuration function, unless
 valid committed permission evidence exists. The required file is intentionally
 absent. See the [rights gate contract](rights_gate.fr.md). This check is not
 permission and does not replace review of the agreements.
 
-The same check protects `archive_sources.py`, with or without `--pin`, and
-`publish_motherduck.py`, including direct calls to their write functions. Each
+The same check protects `scripts/cloud/archive_sources.py`, with or without `--pin`, and
+`scripts/cloud/publish_motherduck.py`, including direct calls to their write functions. Each
 operation requires its own committed evidence. All required files are absent.
 
 The administrative inventory identified `bmw_gold`, a share of `bmw_analytics`

@@ -44,7 +44,7 @@ def convert_extracted_stops(
             ],
         )
 
-    parser_path = project_directory / "sql" / "21_create_duration_parser.sql"
+    parser_path = project_directory / "sql" / "common/create_duration_parser.sql"
     connection.execute(parser_path.read_text(encoding="utf-8"))
 
     return connection.sql("""

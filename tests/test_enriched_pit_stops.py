@@ -41,7 +41,7 @@ def test_adds_names_and_keeps_stop_without_driver(connection):
     """)
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "20_enriched_pit_stops.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "marts/enriched_pit_stops.sql"
     )
 
     enriched = connection.sql(query_path.read_text(encoding="utf-8"))

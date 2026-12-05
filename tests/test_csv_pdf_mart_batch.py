@@ -13,11 +13,12 @@ def prepare_inputs(root):
     project = Path(__file__).resolve().parent.parent
     (root / "sql").mkdir()
     for filename in (
-        "06_pit_stop_summary.sql",
-        "28_pit_stop_counts_by_car.sql",
-        "29_classification_pit_stop_sources.sql",
-        "35_csv_pdf_race_summary.sql",
+        "marts/pit_stop_summary.sql",
+        "marts/pit_stop_counts_by_car.sql",
+        "quality/classification_pit_stop_sources.sql",
+        "marts/csv_pdf_race_summary.sql",
     ):
+        (root / "sql" / filename).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(project / "sql" / filename, root / "sql" / filename)
     events = []
     for name, stop_count in (("a", 2), ("b", 1)):

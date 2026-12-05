@@ -7,7 +7,7 @@ from .quality import validate_classification_keys, validate_pdf_pit_stop_keys, v
 def transform_sessions(connection, project_directory: Path):
 
     sessions_query_path = (
-        project_directory / "sql" / "16_silver_sessions.sql"
+        project_directory / "sql" / "silver/sessions.sql"
     )
 
     sessions = connection.sql(
@@ -16,7 +16,7 @@ def transform_sessions(connection, project_directory: Path):
     sessions.create_view("silver_sessions")
 
     session_key_check_path = (
-        project_directory / "sql" / "17_check_session_keys.sql"
+        project_directory / "sql" / "quality/check_session_keys.sql"
     )
 
     missing_session_keys, duplicate_session_keys = connection.sql(
@@ -34,7 +34,7 @@ def transform_sessions(connection, project_directory: Path):
 def transform_car_entries(connection, project_directory: Path):
 
     car_entries_query_path = (
-        project_directory / "sql" / "10_silver_car_entries.sql"
+        project_directory / "sql" / "silver/car_entries.sql"
     )
 
     car_entries = connection.sql(
@@ -45,7 +45,7 @@ def transform_car_entries(connection, project_directory: Path):
     car_entry_key_check_path = (
         project_directory
         / "sql"
-        / "11_check_missing_car_entry_keys.sql"
+        / "quality/check_missing_car_entry_keys.sql"
     )
 
     missing_car_entry_key_count = connection.sql(
@@ -58,7 +58,7 @@ def transform_car_entries(connection, project_directory: Path):
     car_entry_duplicate_check_path = (
         project_directory
         / "sql"
-        / "12_check_duplicate_car_entry_keys.sql"
+        / "quality/check_duplicate_car_entry_keys.sql"
     )
 
     duplicate_car_entry_key_count = connection.sql(
@@ -72,7 +72,7 @@ def transform_car_entries(connection, project_directory: Path):
 def transform_driver_entries(connection, project_directory: Path):
 
     driver_entries_query_path = (
-        project_directory / "sql" / "14_silver_driver_entries.sql"
+        project_directory / "sql" / "silver/driver_entries.sql"
     )
 
     driver_entries = connection.sql(
@@ -82,7 +82,7 @@ def transform_driver_entries(connection, project_directory: Path):
 
 
     driver_key_check_path = (
-        project_directory / "sql" / "15_check_driver_entry_keys.sql"
+        project_directory / "sql" / "quality/check_driver_entry_keys.sql"
     )
 
     missing_driver_keys, duplicate_driver_keys = connection.sql(
@@ -99,7 +99,7 @@ def transform_driver_entries(connection, project_directory: Path):
 
 def transform_pit_stops(connection, project_directory: Path):
     silver_query_path = (
-        project_directory / "sql" / "07_silver_pit_stops.sql"
+        project_directory / "sql" / "silver/pit_stops.sql"
     )
 
     converted = connection.sql(
@@ -108,7 +108,7 @@ def transform_pit_stops(connection, project_directory: Path):
     converted.create_view("silver_pit_stops")
 
     key_check_path = (
-        project_directory / "sql" / "08_check_missing_pit_stop_keys.sql"
+        project_directory / "sql" / "quality/check_missing_pit_stop_keys.sql"
     )
 
     invalid_key_count = connection.sql(
@@ -119,7 +119,7 @@ def transform_pit_stops(connection, project_directory: Path):
         raise ValueError("Silver rejected: missing key values")
 
     duplicate_check_path = (
-        project_directory / "sql" / "09_check_duplicate_pit_stop_keys.sql"
+        project_directory / "sql" / "quality/check_duplicate_pit_stop_keys.sql"
     )
 
     duplicate_key_count = connection.sql(
@@ -133,11 +133,11 @@ def transform_pit_stops(connection, project_directory: Path):
 
 def transform_classification(connection, project_directory):
     query_path = (
-        project_directory / "sql" / "25_silver_classification.sql"
+        project_directory / "sql" / "silver/classification.sql"
     )
     query = query_path.read_text(encoding="utf-8")
 
-    parser_path = project_directory / "sql" / "21_create_duration_parser.sql"
+    parser_path = project_directory / "sql" / "common/create_duration_parser.sql"
     connection.execute(parser_path.read_text(encoding="utf-8"))
 
     classification = connection.sql(query)
@@ -146,11 +146,11 @@ def transform_classification(connection, project_directory):
 
     checks = (
         (
-            "26_check_missing_classification_keys.sql",
+            "quality/check_missing_classification_keys.sql",
             "Classification rejected: missing key values",
         ),
         (
-            "27_check_duplicate_classification_keys.sql",
+            "quality/check_duplicate_classification_keys.sql",
             "Classification rejected: duplicate keys",
         ),
     )
@@ -177,14 +177,14 @@ def transform_classification_csv(connection, project_directory: Path):
     query_path = (
         project_directory
         / "sql"
-        / "33_silver_classification_csv.sql"
+        / "silver/classification_csv.sql"
     )
 
     connection.execute(
         (
         project_directory
         / "sql"
-        / "21_create_duration_parser.sql"
+        / "common/create_duration_parser.sql"
         ).read_text(encoding="utf-8")
     )
 
@@ -203,14 +203,14 @@ def transform_pdf_pit_stops(connection, project_directory: Path):
     parser_path = (
         project_directory
         / "sql"
-        / "21_create_duration_parser.sql"
+        / "common/create_duration_parser.sql"
     )
     connection.execute(parser_path.read_text(encoding="utf-8"))
 
     query_path = (
         project_directory
         / "sql"
-        / "34_silver_pdf_pit_stops.sql"
+        / "silver/pdf_pit_stops.sql"
     )
     stops = connection.sql(
         query_path.read_text(encoding="utf-8")

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from analyze_classification import load_classification_sources
+from scripts.diagnostics.analyze_classification import load_classification_sources
 from moto_sport_bmw_pipeline.bronze_storage import publish_bronze
 from moto_sport_bmw_pipeline.quality import build_source_pairs
 from moto_sport_bmw_pipeline.source_loading import (

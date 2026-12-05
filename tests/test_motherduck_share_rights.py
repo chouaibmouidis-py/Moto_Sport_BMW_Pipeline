@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 import pytest
 
-import configure_motherduck_share as sharing
+from scripts.cloud import configure_motherduck_share as sharing
 
 
 @pytest.fixture

@@ -31,11 +31,12 @@ def prepare_inputs(root):
     project = Path(__file__).resolve().parent.parent
     (root / "sql").mkdir()
     for name in (
-        "36_manufacturer_reference.sql",
-        "37_manufacturer_reference_input.sql",
-        "38_enrich_csv_pdf_manufacturers.sql",
-        "39_gold_race_car_summary.sql",
+        "reference/manufacturer_reference.sql",
+        "reference/manufacturer_reference_input.sql",
+        "marts/enrich_csv_pdf_manufacturers.sql",
+        "gold/race_car_summary.sql",
     ):
+        (root / "sql" / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(project / "sql" / name, root / "sql" / name)
     (root / "config").mkdir()
     # 2. Describe the JSON sources and write their normalized Silver evidence.
@@ -174,10 +175,10 @@ def test_publishes_reproducible_gold_without_changing_main_reference(
         *[
             ("transformation_sql", f"sql/{name}")
             for name in (
-                "36_manufacturer_reference.sql",
-                "37_manufacturer_reference_input.sql",
-                "38_enrich_csv_pdf_manufacturers.sql",
-                "39_gold_race_car_summary.sql",
+                "reference/manufacturer_reference.sql",
+                "reference/manufacturer_reference_input.sql",
+                "marts/enrich_csv_pdf_manufacturers.sql",
+                "gold/race_car_summary.sql",
             )
         ],
         (

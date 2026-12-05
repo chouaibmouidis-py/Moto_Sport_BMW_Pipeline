@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from analyze_bronze import (
+from scripts.diagnostics.analyze_bronze import (
     build_source_pairs,
     load_pit_stop_bronze,
     load_source_sessions,
@@ -21,7 +21,7 @@ from moto_sport_bmw_pipeline.bronze_storage import publish_bronze
 
 
 def test_import_does_not_start_pipeline():
-    script_path = Path(__file__).resolve().parent.parent / "analyze_bronze.py"
+    script_path = Path(__file__).resolve().parent.parent / "scripts/diagnostics/analyze_bronze.py"
 
     with patch("duckdb.connect") as mocked_connect:
         runpy.run_path(
@@ -231,7 +231,7 @@ def test_pairs_only_sources_from_same_session(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "29_classification_pit_stop_sources.sql"
+        / "quality/classification_pit_stop_sources.sql"
     )
 
     rows = connection.sql(query_path.read_text(encoding="utf-8")).fetchall()

@@ -28,7 +28,7 @@ def test_counts_missing_keys(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "08_check_missing_pit_stop_keys.sql"
+        / "quality/check_missing_pit_stop_keys.sql"
     )
     query = query_path.read_text(encoding="utf-8")
     invalid_key_count = connection.sql(query).fetchone()[0]
@@ -49,7 +49,7 @@ def test_counts_duplicate_keys(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "09_check_duplicate_pit_stop_keys.sql"
+        / "quality/check_duplicate_pit_stop_keys.sql"
     )
     query = query_path.read_text(encoding="utf-8")
     duplicate_key_count = connection.sql(query).fetchone()[0]
@@ -59,8 +59,8 @@ def test_counts_duplicate_keys(connection):
 @pytest.mark.parametrize(
     "filename",
     [
-        "08_check_missing_pit_stop_keys.sql",
-        "09_check_duplicate_pit_stop_keys.sql",
+        "quality/check_missing_pit_stop_keys.sql",
+        "quality/check_duplicate_pit_stop_keys.sql",
     ],
 )
 def test_empty_table_has_no_key_issues(connection, filename):

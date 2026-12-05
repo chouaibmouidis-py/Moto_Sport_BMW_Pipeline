@@ -65,9 +65,9 @@ These findings were reproduced during the audit and remain open.
 
 | Finding | Observable consequence | Owning code |
 | --- | --- | --- |
-| JSON pit-stop key checks omit `bronze_sha256`. | A missing fingerprint is accepted, and identical source/car/stop combinations from different Bronze versions are reported as duplicates. | `sql/08_check_missing_pit_stop_keys.sql`, `sql/09_check_duplicate_pit_stop_keys.sql` |
+| JSON pit-stop key checks omit `bronze_sha256`. | A missing fingerprint is accepted, and identical source/car/stop combinations from different Bronze versions are reported as duplicates. | `sql/quality/check_missing_pit_stop_keys.sql`, `sql/quality/check_duplicate_pit_stop_keys.sql` |
 | Gold trusts the exploratory mart's catalog-derived location without checking the mart's event and season values. | A mart containing a different event/season can be activated under the selected input catalog. | `src/moto_sport_bmw_pipeline/gold.py` |
-| Invalid downloaded JSON leaves its staging file behind. | A failed download preserves the previous final file but leaves a `.part` file. The staging name is shared by concurrent downloads to the same target. | `src/moto_sport_bmw_pipeline/raw_download.py` |
+| Invalid downloaded JSON leaves its staging file behind. | A failed download preserves the previous final file but leaves a `.part` file. The staging name is shared by concurrent downloads to the same target. | `src/moto_sport_bmw_pipeline/raw_scripts/pipeline/download.py` |
 
 The audit establishes specific observed strengths and gaps. Further cases can
 exercise final Gold activation replacement failures, logging-context restoration

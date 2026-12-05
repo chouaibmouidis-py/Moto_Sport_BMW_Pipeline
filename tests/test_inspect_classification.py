@@ -7,15 +7,15 @@ from unittest.mock import patch
 
 import pytest
 
-from inspect_classification import SOURCE_URL, main, prepare_classification_raw
+from scripts.diagnostics.inspect_classification import SOURCE_URL, main, prepare_classification_raw
 
 
 def test_help_does_not_download():
     with patch(
         "sys.argv",
-        ["inspect_classification.py", "--help"],
+        ["scripts/diagnostics/inspect_classification.py", "--help"],
     ):
-        with patch("inspect_classification.download") as mocked_download:
+        with patch("scripts.diagnostics.inspect_classification.download") as mocked_download:
             with pytest.raises(SystemExit) as raised:
                 main()
 
@@ -39,7 +39,7 @@ def test_reuses_verified_raw_without_downloading(tmp_path):
         json.dumps(metadata),
         encoding="utf-8",
     )
-    with patch("inspect_classification.download") as mocked_download:
+    with patch("scripts.diagnostics.inspect_classification.download") as mocked_download:
         result = prepare_classification_raw(destination)
         assert result == source_path
         mocked_download.assert_not_called()
@@ -64,7 +64,7 @@ def test_rejects_modified_raw_without_downloading(tmp_path):
 
     source_path.write_bytes(b'{"classification": [1]}')
 
-    with patch("inspect_classification.download") as mocked_download:
+    with patch("scripts.diagnostics.inspect_classification.download") as mocked_download:
         with pytest.raises(ValueError):
             prepare_classification_raw(destination)
 
@@ -91,7 +91,7 @@ def test_refresh_downloads_even_when_raw_exists(tmp_path):
     source_path.write_bytes(b'{"classification": [1]}')
 
     with patch(
-        "inspect_classification.download",
+        "scripts.diagnostics.inspect_classification.download",
         return_value=source_path,
     ) as mocked_download:
         result = prepare_classification_raw(
@@ -116,7 +116,7 @@ def test_download_uses_requested_url(tmp_path):
     custom_url = "https://example.com/custom.json"
 
     with patch(
-        "inspect_classification.download",
+        "scripts.diagnostics.inspect_classification.download",
         return_value=source_path,
     ) as mocked_download:
         prepare_classification_raw(

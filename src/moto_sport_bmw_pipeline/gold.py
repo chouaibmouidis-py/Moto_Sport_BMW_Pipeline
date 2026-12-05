@@ -153,8 +153,8 @@ def build_gold_candidate(project_directory: Path, *, expected_source_ids=None) -
                 raise ValueError("Gold rejected: no processing outputs")
             frozen_project = run_directory / "inputs"
             for name in (
-                "36_manufacturer_reference.sql", "37_manufacturer_reference_input.sql",
-                "38_enrich_csv_pdf_manufacturers.sql", "39_gold_race_car_summary.sql",
+                "reference/manufacturer_reference.sql", "reference/manufacturer_reference_input.sql",
+                "marts/enrich_csv_pdf_manufacturers.sql", "gold/race_car_summary.sql",
             ):
                 freeze(Path("sql") / name, "transformation_sql")
             marts = {}

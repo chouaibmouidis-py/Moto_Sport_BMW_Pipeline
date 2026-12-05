@@ -47,7 +47,7 @@ def test_keeps_participant_without_observed_stops(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "30_classification_pit_stop_comparison.sql"
+        / "quality/classification_pit_stop_comparison.sql"
     )
 
     query = query_path.read_text(encoding="utf-8")

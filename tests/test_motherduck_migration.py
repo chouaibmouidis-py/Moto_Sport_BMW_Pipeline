@@ -6,8 +6,8 @@ from unittest.mock import patch
 import duckdb
 import pytest
 
-from migrate_motherduck_schema import SPORTING_COLUMNS, migrate_schema
-from publish_motherduck import publish_gold
+from scripts.cloud.migrate_motherduck_schema import SPORTING_COLUMNS, migrate_schema
+from scripts.cloud.publish_motherduck import publish_gold
 
 pytestmark = pytest.mark.usefixtures("local_cloud_operation_permissions")
 
@@ -79,7 +79,7 @@ def test_failure_during_addition_rolls_back_schema_and_view(tmp_path, connection
     new = prepare(connection, directory)
     # First ADD succeeds, the second is made invalid to check transactional rollback.
     with patch(
-        "migrate_motherduck_schema.quote_identifier",
+        "scripts.cloud.migrate_motherduck_schema.quote_identifier",
         side_effect=lambda name: "INVALID SQL !"
         if name == "completed_laps"
         else '"' + name + '"',

@@ -7,9 +7,9 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-import archive_sources
-from migrate_motherduck_schema import migrate_schema
-from publish_motherduck import publish_gold
+from scripts.cloud import archive_sources
+from scripts.cloud.migrate_motherduck_schema import migrate_schema
+from scripts.cloud.publish_motherduck import publish_gold
 
 pytestmark = pytest.mark.usefixtures("local_cloud_operation_permissions")
 
@@ -113,7 +113,7 @@ def test_archive_keeps_pin_and_original_exception_when_rollback_fails(caplog, tm
         patch.object(archive_sources, "PROJECT_DIR", root),
         patch.object(archive_sources.duckdb, "connect", return_value=connection),
         patch.dict("os.environ", {"motherduck_token": "local-test-only"}),
-        patch("sys.argv", ["archive_sources.py", "--pin"]),
+        patch("sys.argv", ["scripts/cloud/archive_sources.py", "--pin"]),
     ):
         with caplog.at_level("ERROR", logger="moto_sport_bmw_pipeline.archive_sources"):
             captured = caplog

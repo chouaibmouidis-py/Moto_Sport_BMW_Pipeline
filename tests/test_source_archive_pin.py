@@ -6,8 +6,8 @@ from unittest.mock import call, patch
 
 import pytest
 
-import archive_sources
-from memory_probe import measure_python_memory
+from scripts.cloud import archive_sources
+from scripts.diagnostics.memory_probe import measure_python_memory
 
 
 def add_source(root, source_id, content, expected_sha256=None):

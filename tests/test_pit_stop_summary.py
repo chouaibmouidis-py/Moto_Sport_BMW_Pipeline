@@ -13,7 +13,7 @@ def test_rounds_average_at_half_millisecond(connection):
         FROM (VALUES (86.140), (86.141)) AS t(duration)
     """)
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "06_pit_stop_summary.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "marts/pit_stop_summary.sql"
     )
     result = connection.sql(query_path.read_text(encoding="utf-8"))
     assert result.project("average_pit_time_seconds").fetchall() == [(86.141,)]
@@ -34,7 +34,7 @@ def test_summary_with_missing_duration(connection):
         ) AS t(car_number, pit_time_in_seconds)
     """)
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "06_pit_stop_summary.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "marts/pit_stop_summary.sql"
     )
     query = query_path.read_text(encoding="utf-8")
     rows = connexion.sql(query).fetchall()
@@ -52,7 +52,7 @@ def test_summary_with_only_missing_durations(connection):
         ) AS t(car_number, pit_time_in_seconds)
     """)
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "06_pit_stop_summary.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "marts/pit_stop_summary.sql"
     )
     query = query_path.read_text(encoding="utf-8")
     rows = connexion.sql(query).fetchall()
@@ -72,7 +72,7 @@ def test_keeps_sources_separate(connection):
     """)
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "06_pit_stop_summary.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "marts/pit_stop_summary.sql"
     )
     query = query_path.read_text(encoding="utf-8")
     rows = connexion.sql(query).fetchall()
@@ -96,7 +96,7 @@ def test_keeps_versions_separate(connection):
     """)
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "06_pit_stop_summary.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "marts/pit_stop_summary.sql"
     )
     query = query_path.read_text(encoding="utf-8")
     rows = connexion.sql(query).fetchall()

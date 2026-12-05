@@ -5,7 +5,7 @@ import argparse
 import json
 import logging
 
-from download import RAW_DIR, SOURCE_FILENAME
+from scripts.pipeline.download import RAW_DIR, SOURCE_FILENAME
 from moto_sport_bmw_pipeline.logging_config import configure_logging
 
 logger = logging.getLogger("moto_sport_bmw_pipeline.inspect_source")

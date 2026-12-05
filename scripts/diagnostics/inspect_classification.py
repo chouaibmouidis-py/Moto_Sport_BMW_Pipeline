@@ -1,5 +1,7 @@
 """Download or reuse enabled classification Raw documents with version metadata."""
 
+from moto_sport_bmw_pipeline.paths import PROJECT_DIR
+
 from datetime import datetime, timezone
 from pathlib import Path
 import argparse
@@ -7,9 +9,9 @@ import hashlib
 import json
 import logging
 
-from build_classification_bronze import select_classification_sources
-from download import download
-from file_integrity import verify_local_file
+from scripts.pipeline.build_classification_bronze import select_classification_sources
+from scripts.pipeline.download import download
+from scripts.legacy.file_integrity import verify_local_file
 from moto_sport_bmw_pipeline.logging_config import configure_logging
 
 logger = logging.getLogger("moto_sport_bmw_pipeline.inspect_classification")
@@ -74,7 +76,7 @@ def main() -> None:
         help="Refresh the downloaded classification document.",
     )
     args = parser.parse_args()
-    project_directory = Path(__file__).resolve().parent
+    project_directory = PROJECT_DIR
     manifest_path = project_directory / "config" / "sources.json"
 
     with manifest_path.open("r", encoding="utf-8") as file:

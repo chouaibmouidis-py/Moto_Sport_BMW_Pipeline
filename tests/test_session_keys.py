@@ -27,7 +27,7 @@ def test_counts_missing_and_duplicate_keys(connection):
     """)
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "17_check_session_keys.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "quality/check_session_keys.sql"
     )
 
     counts = connection.sql(query_path.read_text(encoding="utf-8")).fetchone()

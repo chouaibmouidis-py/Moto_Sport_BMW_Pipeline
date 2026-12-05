@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pytest
 
-from run_publication import REQUIRED_OUTPUTS, activate_run, get_current_run
+from scripts.legacy.run_publication import REQUIRED_OUTPUTS, activate_run, get_current_run
 
 
 def test_missing_classification_comparison_preserves_current_reference(tmp_path):
@@ -94,7 +94,7 @@ def test_replace_failure_preserves_current_reference(tmp_path):
     previous_content = current_path.read_bytes()
 
     with patch(
-        "run_publication.Path.replace",
+        "scripts.legacy.run_publication.Path.replace",
         side_effect=OSError("Simulated activation failure"),
     ):
         with pytest.raises(OSError):

@@ -3,7 +3,7 @@ import json
 import duckdb
 import pytest
 
-from memory_probe import measure_python_memory
+from scripts.diagnostics.memory_probe import measure_python_memory
 from moto_sport_bmw_pipeline import bronze
 
 

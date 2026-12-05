@@ -1,5 +1,7 @@
 """Download or reuse enabled pit-stop Raw documents and inspect their basic volumes."""
 
+from moto_sport_bmw_pipeline.paths import PROJECT_DIR
+
 from datetime import datetime, timezone
 from pathlib import Path
 import argparse
@@ -7,10 +9,10 @@ import hashlib
 import json
 import logging
 
-from download import download
-from file_integrity import verify_local_file
+from scripts.pipeline.download import download
+from scripts.legacy.file_integrity import verify_local_file
 from moto_sport_bmw_pipeline.logging_config import configure_logging
-from race_metrics import count_manufacturer_pit_stops
+from scripts.legacy.race_metrics import count_manufacturer_pit_stops
 
 logger = logging.getLogger("moto_sport_bmw_pipeline.inspect_manifest")
 
@@ -19,7 +21,6 @@ def main():
     configure_logging()
     parser = argparse.ArgumentParser()
 
-    PROJECT_DIR = Path(__file__).resolve().parent
 
 
     parser.add_argument("--refresh", action="store_true", help="Refresh the downloaded files")

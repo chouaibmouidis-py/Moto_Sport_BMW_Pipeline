@@ -1,5 +1,5 @@
 import hashlib
-from archive_sources import prepare_archive_file
+from scripts.cloud.archive_sources import prepare_archive_file
 import pytest
 from unittest.mock import patch
 

@@ -1,4 +1,4 @@
-from memory_probe import measure_python_memory
+from scripts.diagnostics.memory_probe import measure_python_memory
 import pytest
 import tracemalloc
 

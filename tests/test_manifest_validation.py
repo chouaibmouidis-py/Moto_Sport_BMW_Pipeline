@@ -2,7 +2,7 @@
 
 import pytest
 
-from manifest_validation import validate_unique_source_ids
+from scripts.legacy.manifest_validation import validate_unique_source_ids
 
 
 def test_rejects_duplicate_source_ids():

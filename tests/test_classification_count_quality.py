@@ -26,7 +26,7 @@ def test_counts_mismatches_separately_by_version(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "32_classification_count_quality.sql"
+        / "quality/classification_count_quality.sql"
     )
 
     rows = connection.sql(query_path.read_text(encoding="utf-8")).fetchall()

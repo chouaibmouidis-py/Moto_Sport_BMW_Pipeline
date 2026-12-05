@@ -69,7 +69,7 @@ def build_candidate_run(project_directory: Path, *, verbose=False, documents=Non
                 load_source_sessions(connection, manifest["documents"])
                 build_source_pairs(connection, project_directory)
                 connection.execute(
-                    (project_directory / "sql" / "21_create_duration_parser.sql")
+                    (project_directory / "sql" / "common/create_duration_parser.sql")
                     .read_text(encoding="utf-8")
                 )
                 load_pit_stop_bronze(connection, pit_sources, project_directory)

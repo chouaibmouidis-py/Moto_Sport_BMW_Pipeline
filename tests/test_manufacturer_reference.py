@@ -20,7 +20,7 @@ def test_case_only_names_match_but_different_names_remain_ambiguous(connection):
             ('7643', 'Mercedes-AMG'), ('unknown', NULL)
         ) AS t(manufacturer_source_id, manufacturer)
     """)
-    query = Path(__file__).resolve().parent.parent / "sql/36_manufacturer_reference.sql"
+    query = Path(__file__).resolve().parent.parent / "sql/reference/manufacturer_reference.sql"
     assert Counter(connection.sql(query.read_text()).fetchall()) == Counter(
         [
             ("74", 1, "matched", "BMW"),
@@ -67,7 +67,7 @@ def test_distinguishes_unique_ambiguous_and_missing_names(connection):
     """)
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "36_manufacturer_reference.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "reference/manufacturer_reference.sql"
     )
     rows = connection.sql(query_path.read_text(encoding="utf-8")).fetchall()
 

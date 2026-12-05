@@ -42,11 +42,11 @@ def test_preserves_car_number_and_converts_fields(connection):
         ],
     )
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "25_silver_classification.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "silver/classification.sql"
     )
 
     query = query_path.read_text(encoding="utf-8")
-    parser_path = query_path.parent / "21_create_duration_parser.sql"
+    parser_path = query_path.parent.parent / "common/create_duration_parser.sql"
     connection.execute(parser_path.read_text(encoding="utf-8"))
     rows = connection.sql(query).fetchall()
 
@@ -111,11 +111,11 @@ def test_returns_null_for_invalid_pit_stop_count(connection):
     )
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "25_silver_classification.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "silver/classification.sql"
     )
 
     query = query_path.read_text(encoding="utf-8")
-    parser_path = query_path.parent / "21_create_duration_parser.sql"
+    parser_path = query_path.parent.parent / "common/create_duration_parser.sql"
     connection.execute(parser_path.read_text(encoding="utf-8"))
     rows = connection.sql(query).fetchall()
 
@@ -172,7 +172,7 @@ def test_counts_missing_keys(connection):
     missing_keys_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "26_check_missing_classification_keys.sql"
+        / "quality/check_missing_classification_keys.sql"
     )
 
     query = missing_keys_path.read_text(encoding="utf-8")
@@ -201,7 +201,7 @@ def test_counts_duplicate_keys(connection):
     duplicate_keys_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "27_check_duplicate_classification_keys.sql"
+        / "quality/check_duplicate_classification_keys.sql"
     )
 
     query = duplicate_keys_path.read_text(encoding="utf-8")

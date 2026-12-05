@@ -2,8 +2,8 @@
 
 27 November 2026 — local storage experiment; no production change.
 
-The maintainer requested a real PDF around 100 MB to check whether the earlier
-Bronze size ratio also appeared on a large document. The downloaded source is the
+This experiment uses a real PDF around 100 MB to check whether the earlier
+Bronze size ratio also appears on a large document. The downloaded source is the
 [Indonesian Geoparks report, Langkawi 2026](https://indonesiangeoparks.org/wp-content/uploads/2026/10/Indonesia-Geoparks-Report-Langkawi-2026.pdf),
 linked from the [publisher's publications page](https://indonesiangeoparks.org/publications/).
 It contains 54 pages and **123,008,176 bytes**. It is not a generated padding file.

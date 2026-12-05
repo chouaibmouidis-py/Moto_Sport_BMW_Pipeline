@@ -25,7 +25,7 @@ def test_counts_each_status_for_all_session_fields(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "18_session_quality_summary.sql"
+        / "quality/session_quality_summary.sql"
     )
 
     report = connection.sql(query_path.read_text(encoding="utf-8"))

@@ -10,7 +10,7 @@ SHA-256; Bronze extraction delegates storage to `bronze_storage.py` for common
 schema/content validation and failure cleanup. All production Bronze paths remain
 `document.parquet`. Vortex is retained in experiments: real qualification of all
 68 enabled reports found preserved content/provenance but larger Vortex outputs
-(6,326,672 versus 1,733,515 bytes). The maintainer chose Parquet for production.
+(6,326,672 versus 1,733,515 bytes). Parquet remains the production format.
 See the [qualification and decision](real_bronze_vortex_qualification.md).
 No existing data files or active references were replaced by this maintenance.
 
@@ -43,11 +43,10 @@ Gold currently publishes participation summaries, not a common table of all
 individual stops. These volumes qualify the selected documents, not every race
 or every BMW activity worldwide.
 
-The [hosted dashboard](https://bmw-imsa-analytics.streamlit.app/) includes the
-Daytona 2022 extension, confirmed by the maintainer after publication. The remote
+For the current hosted-display state, see the
+[permission and suspension status](source_permissions_status.fr.md). The remote
 archive contains 114 verified files. The additive migration preserved the previous
-publication during preparation; the later data publication exposed the expanded
-schema. Subsequent case-handling and rollback-diagnostic fixes belong to a separate
+publication during preparation. Subsequent case-handling and rollback-diagnostic fixes belong to a separate
 maintenance lot, whose local tests do not establish remote deployment.
 
 ## Execution order
@@ -168,13 +167,13 @@ MotherDuck inserts the candidate into `gold_history`, validates counts and
 content, updates `current_gold_run` and rebuilds the public view in one transaction.
 Its rollback preserves the previous run. The saved projection is explicitly
 ordered like the candidate because ALTER TABLE and INSERT BY NAME can leave
-physical columns in a different order. `configure_motherduck_share.py` provisions
+physical columns in a different order. `scripts/cloud/configure_motherduck_share.py` provisions
 sharing independently; it is not part of each publication. It now refuses to
 run without committed permission evidence for its exact scope; no such file is
 provided. See the [rights gate contract](rights_gate.fr.md).
 
-`archive_sources.py --pin` renews and verifies the remote archive before updating
-its local pin. `migrate_motherduck_schema.py` inspects by default; `--apply` adds
+`scripts/cloud/archive_sources.py --pin` renews and verifies the remote archive before updating
+its local pin. `scripts/cloud/migrate_motherduck_schema.py` inspects by default; `--apply` adds
 only the 16 known sporting columns, checking historical values and preserving
 the current public projection and run. Neither operation publishes the new Gold.
 See [CI and deployment](ci.fr.md) and [Gold publication](gold.fr.md).

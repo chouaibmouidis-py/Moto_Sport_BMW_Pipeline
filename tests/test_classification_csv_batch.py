@@ -13,16 +13,17 @@ def test_separates_event_outputs_and_preserves_provenance(tmp_path):
     sql_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "33_silver_classification_csv.sql"
+        / "silver/classification_csv.sql"
     )
     directory = tmp_path
     root = Path(directory)
-    (root / "sql").mkdir()
-    (root / "sql" / sql_path.name).write_bytes(sql_path.read_bytes())
+    (root / "sql" / "silver").mkdir(parents=True)
+    (root / "sql" / "silver" / sql_path.name).write_bytes(sql_path.read_bytes())
 
-    duration_parser_path = sql_path.parent / "21_create_duration_parser.sql"
+    duration_parser_path = sql_path.parent.parent / "common/create_duration_parser.sql"
 
-    (root / "sql" / duration_parser_path.name).write_bytes(
+    (root / "sql" / "common").mkdir()
+    (root / "sql" / "common" / duration_parser_path.name).write_bytes(
         duration_parser_path.read_bytes()
     )
 

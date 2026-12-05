@@ -6,7 +6,7 @@ The production pipeline is organized by responsibility, not by season or file fo
 | --- | --- |
 | Source inventory, activation and expected raw fingerprints | `config/sources.json` |
 | Selection, identifier validation and report pairing | `src/moto_sport_bmw_pipeline/manifest.py` |
-| Download, cached-source verification and format validation | `src/moto_sport_bmw_pipeline/raw_download.py` |
+| Download, cached-source verification and format validation | `src/moto_sport_bmw_pipeline/raw_scripts/pipeline/download.py` |
 | Raw extraction and Bronze construction | `src/moto_sport_bmw_pipeline/bronze.py` |
 | Shared Bronze write, reread, logical schema/content validation and cleanup | `src/moto_sport_bmw_pipeline/bronze_storage.py` |
 | PDF layout interpretation | `src/moto_sport_bmw_pipeline/pdf_parser.py` |
@@ -20,10 +20,10 @@ The production pipeline is organized by responsibility, not by season or file fo
 | Gold input snapshots, verification and activation | `src/moto_sport_bmw_pipeline/gold.py` |
 | Stage ordering and CLI arguments | `src/moto_sport_bmw_pipeline/orchestration.py` |
 | Scheduling the shared stages | `dags/bmw_pipeline.py` |
-| Source archival and verified local pin | `archive_sources.py --pin` |
-| Additive MotherDuck history migration | `migrate_motherduck_schema.py` |
-| Transactional remote data publication | `publish_motherduck.py` |
-| Separate share provisioning | `configure_motherduck_share.py` |
+| Source archival and verified local pin | `scripts/cloud/archive_sources.py --pin` |
+| Additive MotherDuck history migration | `scripts/cloud/migrate_motherduck_schema.py` |
+| Transactional remote data publication | `scripts/cloud/publish_motherduck.py` |
+| Separate share provisioning | `scripts/cloud/configure_motherduck_share.py` |
 
 ## Shared execution
 
@@ -113,8 +113,8 @@ previous Gold reference. These filesystem references are not database transactio
 
 ## Diagnostics and compatibility
 
-`inspect_source.py`, `inspect_json_sql.py`, `inspect_classification_csv.py`,
-`inspect_pdf_pair.py`, `inspect_marts.py` and `inspect_quality.py` are independent
+`scripts/diagnostics/inspect_source.py`, `scripts/diagnostics/inspect_json_sql.py`, `scripts/diagnostics/inspect_classification_csv.py`,
+`scripts/diagnostics/inspect_pdf_pair.py`, `scripts/diagnostics/inspect_marts.py` and `scripts/diagnostics/inspect_quality.py` are independent
 inspection commands. `pair_diagnostics.py` can save an explicitly requested
 diagnostic snapshot; it is never called by the production DAG.
 
@@ -122,9 +122,9 @@ Historical individual JSON launchers and batch helper APIs remain available for
 focused operations and existing tests. Production no longer orchestrates those
 scripts. Business transforms and Bronze builders are imported from the package.
 
-`archive_sources.py` inventories enabled sources from the same manifest. JSON
+`scripts/cloud/archive_sources.py` inventories enabled sources from the same manifest. JSON
 metadata and pinned raw fingerprints support reconstruction; archive restoration
-does not discover new reports or corrections. `publish_motherduck.py` publishes
+does not discover new reports or corrections. `scripts/cloud/publish_motherduck.py` publishes
 the active Gold separately. No refactor deployment or remote refresh is implicit.
 
 ## Verification of this refactor
@@ -136,6 +136,5 @@ A complete local rebuild using the 68 enabled reports produced 1,453 participant
 and 140 BMW entries across 45 columns (2022: 61; 2023: 455; 2024: 468; 2025: 469).
 The active local Gold includes Daytona 2022. The 114-file archive was renewed and
 restored for verification; MotherDuck history received 16 additional columns.
-The maintainer subsequently confirmed publication of the extended 1,453-participant
-scope on the dashboard. Case-handling and rollback-diagnostic fixes reviewed later
+Case-handling and rollback-diagnostic fixes reviewed later
 are a separate maintenance lot; they are not marked remotely deployed by this check.

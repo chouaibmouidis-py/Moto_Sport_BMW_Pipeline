@@ -42,9 +42,10 @@ def test_builds_silver_per_event_and_converts_durations(tmp_path):
     (root / "sql").mkdir()
 
     for sql_name in (
-        "21_create_duration_parser.sql",
-        "34_silver_pdf_pit_stops.sql",
+        "common/create_duration_parser.sql",
+        "silver/pdf_pit_stops.sql",
     ):
+        (root / "sql" / sql_name).parent.mkdir(parents=True, exist_ok=True)
         (root / "sql" / sql_name).write_bytes(
             (project_root / "sql" / sql_name).read_bytes()
         )

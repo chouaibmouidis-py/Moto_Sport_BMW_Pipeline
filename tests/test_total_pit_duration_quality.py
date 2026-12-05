@@ -21,7 +21,7 @@ def test_counts_missing_and_invalid_duration(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "23_total_pit_duration_quality.sql"
+        / "quality/total_pit_duration_quality.sql"
     )
     query = query_path.read_text(encoding="utf-8")
     row = connection.sql(query).fetchone()

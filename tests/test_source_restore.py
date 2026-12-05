@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-import restore_sources
-from memory_probe import measure_python_memory
-from restore_sources import validate_archive_content
+from scripts.cloud import restore_sources
+from scripts.diagnostics.memory_probe import measure_python_memory
+from scripts.cloud.restore_sources import validate_archive_content
 
 
 @pytest.fixture
@@ -61,7 +61,7 @@ def restore_project(tmp_path, local_motherduck_connection_factory, monkeypatch):
     )
     monkeypatch.setenv("motherduck_token", "local-test-only")
     monkeypatch.setattr(
-        sys, "argv", ["restore_sources.py", "--destination", str(destination)]
+        sys, "argv", ["scripts/cloud/restore_sources.py", "--destination", str(destination)]
     )
     return destination
 

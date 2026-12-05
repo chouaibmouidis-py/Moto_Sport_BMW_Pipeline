@@ -1,5 +1,7 @@
 """Preserve pit-stop JSON roots in Bronze Parquet and verify round-trip content."""
 
+from moto_sport_bmw_pipeline.paths import PROJECT_DIR
+
 from pathlib import Path
 import json
 import logging
@@ -8,14 +10,12 @@ import uuid
 import duckdb
 from moto_sport_bmw_pipeline.bronze import build_document, bronze_document_path
 
-from download import RAW_DIR
-from file_integrity import verify_local_file
+from scripts.pipeline.download import RAW_DIR
+from scripts.legacy.file_integrity import verify_local_file
 from moto_sport_bmw_pipeline.logging_config import configure_logging
 
 logger = logging.getLogger("moto_sport_bmw_pipeline.build_bronze")
 
-
-PROJECT_DIR = Path(__file__).resolve().parent
 
 
 def main(*, extension_directory: Path | None = None) -> None:

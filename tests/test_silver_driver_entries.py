@@ -29,7 +29,7 @@ def test_extracts_drivers_with_parent_index(connection):
     )
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "14_silver_driver_entries.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "silver/driver_entries.sql"
     )
 
     drivers = connection.sql(query_path.read_text(encoding="utf-8"))

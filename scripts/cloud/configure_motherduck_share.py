@@ -1,5 +1,7 @@
 """Configure dashboard sharing separately from Gold data publication."""
 
+from moto_sport_bmw_pipeline.paths import PROJECT_DIR
+
 import getpass
 import logging
 import os
@@ -11,7 +13,7 @@ from moto_sport_bmw_pipeline.logging_config import configure_logging, log_operat
 from moto_sport_bmw_pipeline.rights_gate import require_share_authorization
 
 logger = logging.getLogger("moto_sport_bmw_pipeline.configure_motherduck_share")
-PROJECT_DIR = Path(__file__).resolve().parent
+
 
 
 def configure_share(connection):

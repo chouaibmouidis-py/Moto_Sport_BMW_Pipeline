@@ -3,7 +3,8 @@
 # Shared IMSA Gold layer
 
 The `race_car_summary.parquet` table contains one versioned participation per
-row, with 45 explicit columns in the active local schema defined by SQL 39.
+row, with 45 explicit columns in the active local schema defined by
+`sql/gold/race_car_summary.sql`.
 The remote history schema was migrated additively on 23 November 2026, while
 preserving the previous active publication and its public column projection.
 The locally activated run includes Daytona 2022: 61 participants (3 BMW) and
@@ -12,15 +13,14 @@ The 2023–2025 participant records were compared in both directions with EXCEPT
 against the previous active Gold, excluding the three intentionally corrected
 manufacturer fields; no other differences were found in their shared columns.
 The pinned archive was subsequently renewed to 114 files and restored for verification.
-The maintainer subsequently confirmed the Daytona 2022 extension on the hosted
-dashboard. The later case-handling and rollback-diagnostic fixes remain a separate
+The later case-handling and rollback-diagnostic fixes remain a separate
 maintenance delivery; local tests alone do not establish their remote deployment.
 Sources are stacked using
 UNION ALL, without silent deduplication. Missing or repeated keys
 (`source_id`, `bronze_sha256`, `car_number`) block the result.
 
 ```bash
-uv run python build_gold.py
+uv run python -m scripts.pipeline.build_gold
 ```
 
 This command reads the active complete processing run and its declared JSON and
@@ -34,9 +34,9 @@ Source-archive renewal and history-schema migration are explicit maintenance
 operations, separate from the recurring publication workflow:
 
 ```bash
-uv run --locked --no-sync python archive_sources.py --pin
-uv run --locked --no-sync python migrate_motherduck_schema.py
-uv run --locked --no-sync python migrate_motherduck_schema.py --apply
+uv run --locked --no-sync python -m scripts.cloud.archive_sources --pin
+uv run --locked --no-sync python -m scripts.cloud.migrate_motherduck_schema
+uv run --locked --no-sync python -m scripts.cloud.migrate_motherduck_schema --apply
 ```
 
 Archival pins `config/source_archive.json` only after its remote transaction and
@@ -124,7 +124,7 @@ does not renew the remote archive or qualify its memory usage on MotherDuck.
 
 ### File-by-file source restoration
 
-`restore_sources.py` first loads the pinned inventory's paths and hashes and checks
+`scripts/cloud/restore_sources.py` first loads the pinned inventory's paths and hashes and checks
 its file count. All destination paths must resolve beneath the selected
 destination's `data/raw` directory before any content is retrieved.
 

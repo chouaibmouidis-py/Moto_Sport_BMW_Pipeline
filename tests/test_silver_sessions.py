@@ -32,7 +32,7 @@ def session_input(connection):
 def test_celsius_case_does_not_change_values_or_quality_statuses(
     session_input, raw, expected, status
 ):
-    query = Path(__file__).resolve().parent.parent / "sql/16_silver_sessions.sql"
+    query = Path(__file__).resolve().parent.parent / "sql/silver/sessions.sql"
     session = {"weather": {"air_temperature": raw, "track_temperature": raw}}
     session_input.execute(
         "INSERT INTO bronze_document VALUES (?, ?, ?)",
@@ -103,7 +103,7 @@ def test_session_normalization_preserves_expected_values_and_statuses(
         "INSERT INTO bronze_document VALUES (?, ?, ?)",
         ["test-source", "test-bronze-hash", json.dumps(session)],
     )
-    query = Path(__file__).resolve().parent.parent / "sql/16_silver_sessions.sql"
+    query = Path(__file__).resolve().parent.parent / "sql/silver/sessions.sql"
     row = (
         session_input.sql(query.read_text(encoding="utf-8"))
         .project(

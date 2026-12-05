@@ -66,8 +66,7 @@ The seven tasks are manifest validation, archive restoration, Raw, Bronze,
 processing, Gold and MotherDuck publication. A push starts CI, not this workflow.
 Source archival, additive history migration and share provisioning are separate
 maintenance operations; `airflow db migrate` only initializes Airflow metadata.
-The archive and remote history schema were prepared on 23 November 2026, and the
-maintainer subsequently confirmed Daytona 2022 on the hosted dashboard. For the
+The archive and remote history schema were prepared on 23 November 2026. For the
 later maintenance changes, verify CI after push, then dispatch publication when
 a rebuild is required and check the published run/dashboard separately. Local
 review and test execution do not dispatch this workflow.

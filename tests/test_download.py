@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 import requests
 
-from download import SOURCE_FILENAME, download
+from scripts.pipeline.download import SOURCE_FILENAME, download
 from moto_sport_bmw_pipeline import raw_download
 
 
@@ -63,7 +63,7 @@ def seed_previous_file(download_paths):
 
 def test_valid_json_creates_final_file_and_removes_partial_file(download_paths):
     content = b'\xef\xbb\xbf{"session": {}, "pit_stop_analysis": []}'
-    with patch("download.requests.get", return_value=make_response(content)):
+    with patch("scripts.pipeline.download.requests.get", return_value=make_response(content)):
         result = download("https://example.invalid/source.json", download_paths[0])
 
     assert result == download_paths[1]
@@ -74,7 +74,7 @@ def test_valid_json_creates_final_file_and_removes_partial_file(download_paths):
 def test_invalid_json_preserves_previous_file(download_paths):
     previous = seed_previous_file(download_paths)
     response = make_response(b"<html>Unavailable</html>")
-    with patch("download.requests.get", return_value=response):
+    with patch("scripts.pipeline.download.requests.get", return_value=response):
         with pytest.raises(json.JSONDecodeError):
             download("https://example.invalid/source.json", download_paths[0])
 
@@ -84,7 +84,7 @@ def test_invalid_json_preserves_previous_file(download_paths):
 
 def test_timeout_preserves_previous_file(download_paths):
     previous = seed_previous_file(download_paths)
-    with patch("download.requests.get", side_effect=requests.Timeout):
+    with patch("scripts.pipeline.download.requests.get", side_effect=requests.Timeout):
         with pytest.raises(requests.Timeout):
             download("https://example.invalid/source.json", download_paths[0])
 
@@ -95,7 +95,7 @@ def test_timeout_preserves_previous_file(download_paths):
 def test_http_error_preserves_previous_file(download_paths, status):
     previous = seed_previous_file(download_paths)
     response = make_response(b"HTTP error", status=status)
-    with patch("download.requests.get", return_value=response):
+    with patch("scripts.pipeline.download.requests.get", return_value=response):
         with pytest.raises(requests.HTTPError):
             download("https://example.invalid/source.json", download_paths[0])
 
@@ -104,7 +104,7 @@ def test_http_error_preserves_previous_file(download_paths, status):
 
 def test_repeated_download_does_not_create_duplicate_final_files(download_paths):
     response = make_response(b'{"version": "same"}')
-    with patch("download.requests.get", return_value=response):
+    with patch("scripts.pipeline.download.requests.get", return_value=response):
         first = download("https://example.invalid/source.json", download_paths[0])
         second = download("https://example.invalid/source.json", download_paths[0])
 
@@ -114,7 +114,7 @@ def test_repeated_download_does_not_create_duplicate_final_files(download_paths)
 
 def test_invalid_json_does_not_create_final_file(download_paths):
     reponse = make_response(b'{"session": {}, "pit_stop_analysis": [}')
-    with patch("download.requests.get", return_value=reponse):
+    with patch("scripts.pipeline.download.requests.get", return_value=reponse):
         with pytest.raises(json.JSONDecodeError):
             download("https://example.invalid/source.json", download_paths[0])
     assert not download_paths[1].exists()
@@ -126,7 +126,7 @@ def test_download_uses_custom_filename(download_paths):
     content = b'{"session": {}, "classification": []}'
 
     with patch(
-        "download.requests.get",
+        "scripts.pipeline.download.requests.get",
         return_value=make_response(content),
     ):
         result = download(
@@ -152,7 +152,7 @@ def test_download_streams_without_buffering_entire_response(
 ):
 
     with patch(
-        "download.requests.get",
+        "scripts.pipeline.download.requests.get",
         return_value=streaming_response,
     ) as get_spy:
         result = download(
@@ -185,7 +185,7 @@ def test_interrupted_stream_preserves_previous_file_and_removes_partial(
 
     monkeypatch.setattr(streaming_response, "iter_content", interrupted_chunks)
 
-    with patch("download.requests.get", return_value=streaming_response):
+    with patch("scripts.pipeline.download.requests.get", return_value=streaming_response):
         with pytest.raises(
             requests.ConnectionError,
             match="Simulated interrupted transfer",
@@ -204,7 +204,7 @@ def test_download_uses_requested_chunk_size(
     download_paths,
     streaming_response,
 ):
-    with patch("download.requests.get", return_value=streaming_response):
+    with patch("scripts.pipeline.download.requests.get", return_value=streaming_response):
         result = download(
             "https://example.invalid/source.json",
             download_paths[0],
@@ -218,7 +218,7 @@ def test_download_uses_requested_chunk_size(
 @pytest.mark.parametrize("chunk_size", [0, -1])
 def test_download_rejects_nonpositive_chunk_size(download_paths, chunk_size):
 
-    with patch("download.requests.get") as get_spy:
+    with patch("scripts.pipeline.download.requests.get") as get_spy:
         with pytest.raises(
             ValueError,
             match="chunk_size must be a positive integer",
@@ -234,7 +234,7 @@ def test_download_rejects_nonpositive_chunk_size(download_paths, chunk_size):
 @pytest.mark.parametrize("chunk_size", [True, False, 1.5, "1024", None])
 def test_download_rejects_invalid_chunk_size_type(download_paths, chunk_size):
 
-    with patch("download.requests.get") as get_spy:
+    with patch("scripts.pipeline.download.requests.get") as get_spy:
         with pytest.raises(
             ValueError,
             match="chunk_size must be a positive integer",
@@ -259,7 +259,7 @@ def test_download_ignores_empty_chunks(download_paths):
         ]
     )
 
-    with patch("download.requests.get", return_value=response):
+    with patch("scripts.pipeline.download.requests.get", return_value=response):
         result = download(
             "https://example.invalid/source.json",
             download_paths[0],
@@ -278,7 +278,7 @@ def test_streamed_fingerprint_matches_written_bytes_without_full_reread(
 
     with monkeypatch.context() as patcher:
         patcher.setattr(Path, "read_bytes", forbid_read_bytes)
-        with patch("download.requests.get", return_value=streaming_response):
+        with patch("scripts.pipeline.download.requests.get", return_value=streaming_response):
             result, sha256 = raw_download.download_with_fingerprint(
                 "https://example.invalid/source.json",
                 download_paths[0],
@@ -305,7 +305,7 @@ def test_prepare_source_records_streamed_fingerprint(
 
     with monkeypatch.context() as patcher:
         patcher.setattr(Path, "read_bytes", forbid_read_bytes)
-        with patch("download.requests.get", return_value=streaming_response):
+        with patch("scripts.pipeline.download.requests.get", return_value=streaming_response):
             result = raw_download.prepare_source(tmp_path, source)
 
     assert result.read_bytes() == b'{"team":"BMW"}'
@@ -333,7 +333,7 @@ def test_refresh_with_wrong_hash_preserves_file_and_metadata(
     (directory / "report.json").write_bytes(b'{"version":"previous"}')
     (directory / "metadata.json").write_bytes(b'{"sha256":"previous"}')
 
-    with patch("download.requests.get", return_value=streaming_response):
+    with patch("scripts.pipeline.download.requests.get", return_value=streaming_response):
         with pytest.raises(ValueError, match="Raw fingerprint mismatch: test-source"):
             raw_download.prepare_source(tmp_path, source, refresh=True)
 
@@ -346,7 +346,7 @@ def test_refresh_with_wrong_hash_preserves_file_and_metadata(
 
 
 def test_unsupported_format_is_rejected_before_network_or_files(download_paths):
-    with patch("download.requests.get") as get_spy:
+    with patch("scripts.pipeline.download.requests.get") as get_spy:
         with pytest.raises(ValueError, match="Unsupported format"):
             download(
                 "https://example.invalid/source.json",
@@ -372,7 +372,7 @@ def test_cleanup_failure_preserves_original_network_error(
     monkeypatch.setattr(streaming_response, "iter_content", interrupted_chunks)
     with monkeypatch.context() as patcher:
         patcher.setattr(Path, "unlink", fail_cleanup)
-        with patch("download.requests.get", return_value=streaming_response):
+        with patch("scripts.pipeline.download.requests.get", return_value=streaming_response):
             with pytest.raises(
                 requests.ConnectionError, match="Original transfer failure"
             ):

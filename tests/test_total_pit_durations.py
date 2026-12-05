@@ -24,7 +24,7 @@ def test_selects_unconverted_total_durations(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "22_check_missing_total_pit_durations.sql"
+        / "quality/check_missing_total_pit_durations.sql"
     )
     query = query_path.read_text(encoding="utf-8")
     rows = connexion.sql(query).fetchall()

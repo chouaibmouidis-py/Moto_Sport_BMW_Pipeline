@@ -1,6 +1,6 @@
 # Blocking cloud operations until permission is documented
 
-`configure_motherduck_share.py` refuses configuration when
+`scripts/cloud/configure_motherduck_share.py` refuses configuration when
 `config/motherduck_share_authorization.json` is missing or invalid.
 This file is intentionally absent: no permission is invented to unlock the
 program. No flag, token or environment variable disables the check.

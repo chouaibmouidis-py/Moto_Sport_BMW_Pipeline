@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from build_bronze import build_document, main
+from scripts.pipeline.build_bronze import build_document, main
 
 
 def test_invalid_json_preserves_previous_file(tmp_path):
@@ -87,7 +87,7 @@ def test_main_reads_filename_from_manifest(tmp_path):
         encoding="utf-8",
     )
 
-    with patch("build_bronze.PROJECT_DIR", root):
+    with patch("scripts.pipeline.build_bronze.PROJECT_DIR", root):
         main(extension_directory=Path("extensions"))
 
     output_path = root / "data" / "bronze" / source_id / "document.parquet"

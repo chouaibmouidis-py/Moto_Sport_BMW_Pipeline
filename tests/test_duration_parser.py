@@ -8,7 +8,7 @@ import pytest
 @pytest.fixture
 def duration_connection(connection):
     parser_path = (
-        Path(__file__).resolve().parent.parent / "sql/21_create_duration_parser.sql"
+        Path(__file__).resolve().parent.parent / "sql/common/create_duration_parser.sql"
     )
     connection.execute(parser_path.read_text(encoding="utf-8"))
     return connection

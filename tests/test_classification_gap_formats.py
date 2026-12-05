@@ -36,7 +36,7 @@ def test_same_gap_contract_for_json_and_csv(subtests, report_format, connection)
     project = Path(__file__).resolve().parent.parent
 
     connection.execute(
-        (project / "sql/21_create_duration_parser.sql").read_text(encoding="utf-8")
+        (project / "sql/common/create_duration_parser.sql").read_text(encoding="utf-8")
     )
     if report_format == "json":
         entries = [
@@ -53,7 +53,7 @@ def test_same_gap_contract_for_json_and_csv(subtests, report_format, connection)
             "'test-source' AS source_id, 'test-hash' AS bronze_sha256",
             [json.dumps(entries)],
         )
-        filename = "25_silver_classification.sql"
+        filename = "silver/classification.sql"
     else:
         fields = (
             "NUMBER",
@@ -85,7 +85,7 @@ def test_same_gap_contract_for_json_and_csv(subtests, report_format, connection)
                 "(" + ", ".join("?" for _ in values) + ")",
                 values,
             )
-        filename = "33_silver_classification_csv.sql"
+        filename = "silver/classification_csv.sql"
 
     relation = connection.sql((project / "sql" / filename).read_text(encoding="utf-8"))
     for index, (raw, cleaned, kind, seconds, laps) in enumerate(cases):

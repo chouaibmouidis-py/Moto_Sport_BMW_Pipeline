@@ -12,8 +12,7 @@ Championship, season, event and session are explicit columns; consumers need not
 decode source IDs to identify a race.
 
 Local Gold covers Daytona 2022 and eleven races in each of 2023–2025: 1,453 rows,
-including 140 BMW, across 45 columns. The maintainer confirmed publication of
-this extended scope on the hosted dashboard. Coverage for other 2022 races, 2026 and
+including 140 BMW, across 45 columns. Coverage for other 2022 races, 2026 and
 other championships remains outside the validated dataset.
 
 Individual-stop and cross-format quality-summary Gold tables are not delivered

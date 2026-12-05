@@ -31,3 +31,9 @@ data/
 .aider*
 /.streamlit/secrets.toml
 /src/moto_sport_bmw_pipeline/tk.txt
+
+# Local assistant instructions and conversation history
+[Aa][Gg][Ee][Nn][Tt].[Mm][Dd]
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+.codex/
+.claude/

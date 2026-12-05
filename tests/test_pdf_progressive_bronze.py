@@ -5,7 +5,7 @@ import duckdb
 import pytest
 from pypdf import PdfWriter
 
-from memory_probe import measure_python_memory
+from scripts.diagnostics.memory_probe import measure_python_memory
 from moto_sport_bmw_pipeline import bronze, pdf_parser
 
 

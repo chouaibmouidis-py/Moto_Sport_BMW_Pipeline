@@ -36,7 +36,7 @@ def test_identifies_missing_unmatched_and_ambiguous_links(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "19_check_pit_stop_driver_links.sql"
+        / "quality/check_pit_stop_driver_links.sql"
     )
 
     links = connection.sql(query_path.read_text(encoding="utf-8"))

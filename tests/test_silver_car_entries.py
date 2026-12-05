@@ -41,7 +41,7 @@ def test_keeps_separate_entries_with_same_car_number(connection):
     """)
 
     query_path = (
-        Path(__file__).resolve().parent.parent / "sql" / "10_silver_car_entries.sql"
+        Path(__file__).resolve().parent.parent / "sql" / "silver/car_entries.sql"
     )
 
     result = connection.sql(query_path.read_text(encoding="utf-8"))
@@ -88,7 +88,7 @@ def test_counts_missing_keys(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "11_check_missing_car_entry_keys.sql"
+        / "quality/check_missing_car_entry_keys.sql"
     )
 
     missing_key_count = connection.sql(
@@ -111,7 +111,7 @@ def test_accepts_same_entry_index_in_different_versions(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "12_check_duplicate_car_entry_keys.sql"
+        / "quality/check_duplicate_car_entry_keys.sql"
     )
     duplicate_key_count = connection.sql(
         query_path.read_text(encoding="utf-8")
@@ -140,7 +140,7 @@ def test_counts_duplicate_keys(connection):
     query_path = (
         Path(__file__).resolve().parent.parent
         / "sql"
-        / "12_check_duplicate_car_entry_keys.sql"
+        / "quality/check_duplicate_car_entry_keys.sql"
     )
 
     duplicate_key_count = connection.sql(

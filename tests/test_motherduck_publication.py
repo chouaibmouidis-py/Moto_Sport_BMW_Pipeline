@@ -6,9 +6,9 @@ from unittest.mock import Mock
 import duckdb
 import pytest
 
-import configure_motherduck_share as sharing
-from configure_motherduck_share import configure_share
-from publish_motherduck import publish_gold
+from scripts.cloud import configure_motherduck_share as sharing
+from scripts.cloud.configure_motherduck_share import configure_share
+from scripts.cloud.publish_motherduck import publish_gold
 
 pytestmark = pytest.mark.usefixtures("local_cloud_operation_permissions")
 

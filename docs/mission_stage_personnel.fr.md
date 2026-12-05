@@ -38,7 +38,7 @@ memory and hosted deployment remain future work. See the
 | Local analytical publication | 45-column Gold, with versioned inputs and independent activation after validation. |
 | Diagnosis | Logs identify run, stage and source where applicable; failures propagate. Quality reports retain nonblocking source discrepancies. |
 | Remote prerequisites | 114-file archive renewed and restored for verification. Sixteen sporting columns added to MotherDuck history without changing its active run or public projection. |
-| Hosted dashboard | Daytona 2022 extension published; operation confirmed by the maintainer. Extended scope: 1,453 participations and 140 BMW. |
+| Hosted dashboard | Public sports-data display is suspended. See the [permission status](source_permissions_status.fr.md); local qualified coverage is recorded above. |
 | Progressive source restoration | One payload fetched, validated and staged at a time; activation after complete preparation. Invalid later content preserves old destinations and removes staged files. Global replacement atomicity remains unqualified. |
 | Validation | 437 passing pytest tests and 97 passing subtests locally on 27 November 2026; complete local rebuild and remote archive/schema checks performed separately. |
 

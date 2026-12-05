@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pytest
 
-from silver_writer import publish_silver
+from scripts.legacy.silver_writer import publish_silver
 
 
 def test_write_failure_preserves_previous_file(tmp_path, connection):

@@ -1,7 +1,7 @@
-"""Preserve historical imports for run activation and current-run resolution.
+"""Re-export run-reference helpers through scripts.legacy.run_publication.
 
 The implementations live in src/moto_sport_bmw_pipeline/run_reference.py.
-This module re-exports them so existing scripts and tests keep their imports.
+Callers should use the qualified scripts.legacy.run_publication import path.
 """
 
 from pathlib import Path

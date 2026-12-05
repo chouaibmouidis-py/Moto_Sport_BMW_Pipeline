@@ -19,8 +19,8 @@ def test_candidate_loads_classification(tmp_path, monkeypatch, extension_directo
     ]
 
     sql_directory = tmp_path / "sql"
-    sql_directory.mkdir()
-    (sql_directory / "21_create_duration_parser.sql").write_text(
+    (sql_directory / "common").mkdir(parents=True)
+    (sql_directory / "common/create_duration_parser.sql").write_text(
         "SELECT 1", encoding="utf-8"
     )
 

@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 def build_enriched_stops(connection, project_directory):
     links = connection.sql(
-        (project_directory / "sql" / "19_check_pit_stop_driver_links.sql")
+        (project_directory / "sql" / "quality/check_pit_stop_driver_links.sql")
         .read_text(encoding="utf-8")
     )
     invalid = links.filter("link_status IN ('unmatched', 'ambiguous')").count("*").fetchone()[0]
@@ -27,7 +27,7 @@ def build_enriched_stops(connection, project_directory):
     else:
         logger.info("Missing driver references: 0")
     enriched = build_view(
-        connection, project_directory, "20_enriched_pit_stops.sql", "enriched_pit_stops",
+        connection, project_directory, "marts/enriched_pit_stops.sql", "enriched_pit_stops",
     )
     matched_drivers, matched_stops = validate_entry_links(connection, project_directory)
     logger.info("Matched driver entries: %s", matched_drivers)
@@ -42,7 +42,7 @@ def build_pit_stop_counts(connection, project_directory, stops):
     """Apply the shared count query to the supplied Silver stop relation."""
     stops.create_view("pit_stop_count_input")
     return build_view(
-        connection, project_directory, "28_pit_stop_counts_by_car.sql",
+        connection, project_directory, "marts/pit_stop_counts_by_car.sql",
         "pit_stop_counts_by_car",
     )
 
@@ -53,7 +53,7 @@ def build_pit_stop_summary(connection, project_directory, stops):
     return build_view(
         connection,
         project_directory,
-        "06_pit_stop_summary.sql",
+        "marts/pit_stop_summary.sql",
         "pit_stop_summary",
     )
 
@@ -64,7 +64,7 @@ def build_classification_marts(connection, project_directory):
     )
     validate_pit_stop_classification_links(connection, "silver_classification")
     comparison = build_view(
-        connection, project_directory, "30_classification_pit_stop_comparison.sql",
+        connection, project_directory, "quality/classification_pit_stop_comparison.sql",
         "classification_pit_stop_comparison",
     )
     expected = connection.table("silver_classification").count("*").fetchone()[0]
@@ -80,10 +80,10 @@ def build_classification_marts(connection, project_directory):
         project_directory,
         connection.table("silver_pit_stops"),
     )
-    summary = build_view(connection, project_directory, "31_race_car_summary.sql", "race_car_summary")
+    summary = build_view(connection, project_directory, "marts/race_car_summary.sql", "race_car_summary")
     validate_race_car_summary(connection)
     quality = build_view(
-        connection, project_directory, "32_classification_count_quality.sql",
+        connection, project_directory, "quality/classification_count_quality.sql",
         "classification_count_quality",
     )
     mismatches = quality.aggregate("SUM(count_mismatch_count)").fetchone()[0] or 0
@@ -123,7 +123,7 @@ def build_csv_pdf_race_summary(connection, project_directory):
         connection.table("silver_pdf_pit_stops"),
     )
     summary = build_view(
-        connection, project_directory, "35_csv_pdf_race_summary.sql",
+        connection, project_directory, "marts/csv_pdf_race_summary.sql",
         "csv_pdf_race_summary",
     )
     expected = connection.table("silver_classification_csv").count("*").fetchone()[0]
@@ -141,14 +141,14 @@ def build_manufacturer_reference(connection, project_directory):
     build_view(
         connection,
         project_directory,
-        "37_manufacturer_reference_input.sql",
+        "reference/manufacturer_reference_input.sql",
         "manufacturer_reference_input",
     )
 
     return build_view(
         connection,
         project_directory,
-        "36_manufacturer_reference.sql",
+        "reference/manufacturer_reference.sql",
         "manufacturer_reference",
     )
 
@@ -161,7 +161,7 @@ def enrich_csv_pdf_manufacturers(connection, project_directory):
     participants = build_view(
         connection,
         project_directory,
-        "38_enrich_csv_pdf_manufacturers.sql",
+        "marts/enrich_csv_pdf_manufacturers.sql",
         "enriched_csv_pdf_participants",
     )
 
@@ -187,7 +187,7 @@ def build_gold_race_car_summary(connection, project_directory):
     participants = build_view(
         connection,
         project_directory,
-        "39_gold_race_car_summary.sql",
+        "gold/race_car_summary.sql",
         "gold_race_car_summary",
     )
 

@@ -62,8 +62,8 @@ file is necessary. No local `data/` directory is required by this dashboard.
 
 ## Publication and refresh
 
-Status reviewed on 24 November 2026: the maintainer confirmed the published
-Daytona 2022 extension on the dashboard (1,453 participants, including 140 BMW).
+Historical local Gold scope on 24 November 2026: the Daytona 2022 extension
+brings the dataset to 1,453 participants, including 140 BMW.
 The source archive contains 114 verified files. A push runs CI; later transformed
 data must be published through the separate Gold workflow and its run ID/counts
 verified. Schema migration and archive renewal do not themselves switch the public

@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from file_integrity import verify_local_file
+from scripts.legacy.file_integrity import verify_local_file
 
 
 @pytest.fixture
